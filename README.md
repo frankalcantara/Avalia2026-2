@@ -132,3 +132,5 @@ Após confirmar o recebimento do e-mail de sorteio em [`https://frankalcantara.c
 | **4. Engenharia de Agentes (Mín. 3 Agentes + 1 de Teste/Validação + Harness + Skills):** Documento `AGENTS.md` explicando os agentes criados e o harness, mais os arquivos em `skills/`. | **25 pts** |
 | **5. Repositório Público, Licença MIT e Auditoria:** Repositório público com código completo, licença MIT, Chave Única no `README.md` e no rodapé da interface, e entrega das URLs no AVA. | **10 pts** |
 | **Total** | **100 pts** |
+
+URL do projeto: https://projeto-p26-2a-eb5c-2c0f-44aa-a450.pages.dev
