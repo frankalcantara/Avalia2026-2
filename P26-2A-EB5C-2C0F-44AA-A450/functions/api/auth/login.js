@@ -1,0 +1,1 @@
+export async function onRequestGet({env,request}){const u=new URL(request.url);const r=env.DISCORD_REDIRECT_URI||`${u.origin}/api/auth/callback`;return Response.redirect(`https://discord.com/oauth2/authorize?client_id=${env.DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(r)}&response_type=code&scope=identify`,302)}
