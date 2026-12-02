@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Campo Minado — Recordes Globais</title>
+  <meta name="description" content="Campo Minado online com login pelo Discord e tabela de recordes globais.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module" defer></script>
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__marca">
+      <img src="/favicon.svg" alt="" width="36" height="36">
+      <h1>Campo Minado</h1>
+    </div>
+    <div class="topo__conta" id="conta" aria-live="polite">
+      <a class="botao botao--discord" id="btn-entrar" href="/api/auth/discord" hidden>Entrar com Discord</a>
+      <div class="usuario" id="usuario" hidden>
+        <img id="usuario-avatar" class="avatar" alt="" width="36" height="36" hidden>
+        <span id="usuario-nome" class="usuario__nome"></span>
+        <button type="button" class="botao botao--secundario" id="btn-sair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="principal" class="layout" tabindex="-1">
+    <p id="erro" class="aviso aviso--erro" role="alert" hidden></p>
+
+    <section class="painel" aria-labelledby="t-jogo">
+      <h2 id="t-jogo">Partida</h2>
+
+      <p id="msg-deslogado" class="texto-suave" hidden>Entre com sua conta do Discord para jogar e registrar seus recordes.</p>
+
+      <form id="form-nova" class="controles" novalidate hidden>
+        <div class="campo">
+          <label for="sel-dificuldade">Dificuldade</label>
+          <select id="sel-dificuldade" name="dificuldade">
+            <option value="facil">Fácil — 9×9, 10 minas</option>
+            <option value="medio">Médio — 16×16, 40 minas</option>
+            <option value="dificil">Difícil — 16×30, 99 minas</option>
+            <option value="personalizado">Personalizado</option>
+          </select>
+        </div>
+
+        <fieldset id="campos-personalizado" class="personalizado" hidden>
+          <legend>Tabuleiro personalizado</legend>
+          <div class="campo">
+            <label for="in-linhas">Linhas (5–30)</label>
+            <input id="in-linhas" type="number" inputmode="numeric" min="5" max="30" step="1" value="12" aria-describedby="ajuda-personalizado">
+          </div>
+          <div class="campo">
+            <label for="in-colunas">Colunas (5–40)</label>
+            <input id="in-colunas" type="number" inputmode="numeric" min="5" max="40" step="1" value="12" aria-describedby="ajuda-personalizado">
+          </div>
+          <div class="campo">
+            <label for="in-minas">Minas</label>
+            <input id="in-minas" type="number" inputmode="numeric" min="1" step="1" value="20" aria-describedby="ajuda-personalizado">
+          </div>
+          <p id="ajuda-personalizado" class="ajuda">Minas: de 1 até linhas × colunas − 9.</p>
+          <p id="erro-personalizado" class="aviso aviso--erro" role="alert" hidden></p>
+        </fieldset>
+
+        <button type="submit" class="botao botao--primario" id="btn-nova">Nova partida</button>
+      </form>
+
+      <div id="area-jogo" hidden>
+        <div class="placar" role="group" aria-label="Placar da partida">
+          <div class="placar__item">
+            <span class="placar__rotulo">Bandeiras restantes</span>
+            <output id="bandeiras" class="placar__valor">0</output>
+          </div>
+          <div class="placar__item">
+            <span class="placar__rotulo">Tempo</span>
+            <output id="tempo" class="placar__valor">0:00.0</output>
+          </div>
+          <button type="button" class="botao botao--secundario" id="btn-modo-bandeira" aria-pressed="false">
+            Modo bandeira: desligado
+          </button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <div class="tabuleiro-rolagem" id="tabuleiro-rolagem" tabindex="-1">
+          <div id="tabuleiro" class="tabuleiro" role="group" aria-label="Tabuleiro do Campo Minado"></div>
+        </div>
+        <p class="ajuda">Clique para abrir, botão direito ou toque longo para bandeira. No teclado: setas para mover, Enter para abrir, F para bandeira.</p>
+      </div>
+      <p id="carregando" class="texto-suave" role="status" hidden>Carregando…</p>
+    </section>
+
+    <section class="painel" aria-labelledby="t-recordes">
+      <h2 id="t-recordes">Recordes globais</h2>
+      <div class="controles controles--linha">
+        <div class="campo">
+          <label for="rank-dificuldade">Dificuldade</label>
+          <select id="rank-dificuldade">
+            <option value="facil">Fácil</option>
+            <option value="medio">Médio</option>
+            <option value="dificil">Difícil</option>
+            <option value="personalizado">Personalizado</option>
+          </select>
+        </div>
+        <fieldset id="rank-personalizado" class="personalizado personalizado--linha" hidden>
+          <legend class="so-leitor">Configuração personalizada do ranking</legend>
+          <div class="campo">
+            <label for="rank-linhas">Linhas</label>
+            <input id="rank-linhas" type="number" inputmode="numeric" min="5" max="30" step="1" value="12">
+          </div>
+          <div class="campo">
+            <label for="rank-colunas">Colunas</label>
+            <input id="rank-colunas" type="number" inputmode="numeric" min="5" max="40" step="1" value="12">
+          </div>
+          <div class="campo">
+            <label for="rank-minas">Minas</label>
+            <input id="rank-minas" type="number" inputmode="numeric" min="1" step="1" value="20">
+          </div>
+          <button type="button" class="botao botao--secundario" id="rank-buscar">Ver ranking</button>
+        </fieldset>
+      </div>
+      <p id="rank-erro" class="aviso aviso--erro" role="alert" hidden></p>
+      <p id="rank-info" class="texto-suave" role="status"></p>
+      <div class="tabela-rolagem">
+        <table class="tabela" id="rank-tabela" hidden>
+          <caption class="so-leitor">Top 20 melhores tempos</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Tempo</th><th scope="col">Data</th></tr>
+          </thead>
+          <tbody id="rank-corpo"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Campo Minado — recordes globais com login pelo Discord.</p>
+    <p class="rodape__chave">Chave única: <code>E26-3A-3784-CCFA-CD46-AA06</code></p>
+  </footer>
+</body>
+</html>

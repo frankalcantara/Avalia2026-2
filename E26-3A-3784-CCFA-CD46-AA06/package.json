@@ -1,0 +1,14 @@
+{
+  "name": "campo-minado-e26-3a-3784-ccfa-cd46-aa06",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Campo Minado com tabuleiros personalizáveis, Discord OAuth2, Cloudflare Pages Functions + D1 e tabela de recordes globais.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler pages dev ./public --d1=DB",
+    "migrar:local": "wrangler d1 migrations apply DB --local",
+    "migrar:remoto": "wrangler d1 migrations apply DB --remote"
+  }
+}
