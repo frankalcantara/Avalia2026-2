@@ -13,7 +13,7 @@ O projeto é meu. Eu fiz o fork do repositório do professor, conduzi o desenvol
 Usei **um único modelo, o Claude Sonnet 5.5** (da Anthropic), em duas ferramentas:
 
 - **App do Claude em modo agente.** Usei para organizar o trabalho e chamar subagentes pela ferramenta `Agent`, cada um com seu próprio contexto. Esse modo é construído sobre o Claude Agent SDK, a mesma base do Claude Code.
-- **Claude Code no VS Code.** Usei no repositório para o ajuste visual da interface (cores, cartões, tabuleiro e responsividade), sem mudar a lógica do jogo.
+- **Claude Code no VS Code.** Usei para me auxiliar no repositório para o ajuste visual da interface (cores, cartões, tabuleiro e responsividade), sem mudar a lógica do jogo.
 
 As definições dos agentes estão em [`agents/`](./agents/) e as skills que eles seguiram estão em [`skills/`](./skills/).
 
