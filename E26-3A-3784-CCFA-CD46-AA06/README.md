@@ -4,7 +4,7 @@
 - **Estudante:** Eduardo Grabowski dos Santos
 - **Turma:** 3A · **RA:** 2025207270
 - **Chave Única:** `E26-3A-3784-CCFA-CD46-AA06`
-- **URL_CLOUDFLARE:** `https://e26-3a-3784-ccfa-cd46-aa06.pages.dev` *(atualize com a URL pública real do deploy antes de abrir o Pull Request)*
+- **URL_CLOUDFLARE:** `https://e26-3a-3784-ccfa-cd46-aa06.pages.dev`
 
 ---
 
