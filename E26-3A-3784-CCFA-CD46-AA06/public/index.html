@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" type="module" defer></script>
+  <script src="/segmentado.js" type="module" defer></script>
 </head>
 <body>
   <a class="pular" href="#principal">Pular para o conteúdo</a>
@@ -33,21 +34,59 @@
   <main id="principal" class="layout" tabindex="-1">
     <p id="erro" class="aviso aviso--erro" role="alert" hidden></p>
 
-    <section class="painel" aria-labelledby="t-jogo">
-      <h2 id="t-jogo">Partida</h2>
+    <section class="painel painel--jogo" aria-labelledby="t-jogo">
+      <h2 id="t-jogo" class="so-leitor">Partida</h2>
 
-      <p id="msg-deslogado" class="texto-suave" hidden>Entre com sua conta do Discord para jogar e registrar seus recordes.</p>
+      <p id="msg-deslogado" class="vazio" hidden>Entre com sua conta do Discord para jogar e registrar seus recordes.</p>
 
-      <form id="form-nova" class="controles" novalidate hidden>
-        <div class="campo">
-          <label for="sel-dificuldade">Dificuldade</label>
-          <select id="sel-dificuldade" name="dificuldade">
-            <option value="facil">Fácil — 9×9, 10 minas</option>
-            <option value="medio">Médio — 16×16, 40 minas</option>
-            <option value="dificil">Difícil — 16×30, 99 minas</option>
-            <option value="personalizado">Personalizado</option>
-          </select>
+      <form id="form-nova" class="jogo" novalidate hidden>
+        <div class="placar" role="group" aria-label="Placar da partida">
+          <div class="placar__item">
+            <span class="placar__rotulo">Bandeiras</span>
+            <output id="bandeiras" class="placar__valor">0</output>
+          </div>
+          <button type="submit" class="botao botao--primario botao--grande" id="btn-nova">Nova partida</button>
+          <div class="placar__item placar__item--direita">
+            <span class="placar__rotulo">Tempo</span>
+            <output id="tempo" class="placar__valor">0:00.0</output>
+          </div>
         </div>
+
+        <div id="area-jogo" class="area-jogo" hidden>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+
+          <div class="tabuleiro-rolagem" id="tabuleiro-rolagem" tabindex="-1">
+            <div id="tabuleiro" class="tabuleiro" role="group" aria-label="Tabuleiro do Campo Minado"></div>
+          </div>
+
+          <div class="acoes-jogo">
+            <button type="button" class="botao botao--secundario" id="btn-modo-bandeira" aria-pressed="false">
+              Modo bandeira: desligado
+            </button>
+            <p class="ajuda">Clique abre · botão direito ou toque longo marca bandeira · setas, Enter e F no teclado.</p>
+          </div>
+        </div>
+
+        <div class="config">
+          <div class="segmentado" role="radiogroup" aria-label="Dificuldade" data-alvo="sel-dificuldade">
+            <input type="radio" name="seg-dif" id="seg-facil" value="facil" checked>
+            <label for="seg-facil">Fácil<small>9×9 · 10</small></label>
+            <input type="radio" name="seg-dif" id="seg-medio" value="medio">
+            <label for="seg-medio">Médio<small>16×16 · 40</small></label>
+            <input type="radio" name="seg-dif" id="seg-dificil" value="dificil">
+            <label for="seg-dificil">Difícil<small>16×30 · 99</small></label>
+            <input type="radio" name="seg-dif" id="seg-personalizado" value="personalizado">
+            <label for="seg-personalizado">Personalizado<small>você escolhe</small></label>
+          </div>
+          <div class="so-leitor">
+            <label for="sel-dificuldade">Dificuldade</label>
+            <select id="sel-dificuldade" name="dificuldade" tabindex="-1" aria-hidden="true">
+              <option value="facil">Fácil — 9×9, 10 minas</option>
+              <option value="medio">Médio — 16×16, 40 minas</option>
+              <option value="dificil">Difícil — 16×30, 99 minas</option>
+              <option value="personalizado">Personalizado</option>
+            </select>
+          </div>
 
         <fieldset id="campos-personalizado" class="personalizado" hidden>
           <legend>Tabuleiro personalizado</legend>
@@ -66,36 +105,12 @@
           <p id="ajuda-personalizado" class="ajuda">Minas: de 1 até linhas × colunas − 9.</p>
           <p id="erro-personalizado" class="aviso aviso--erro" role="alert" hidden></p>
         </fieldset>
-
-        <button type="submit" class="botao botao--primario" id="btn-nova">Nova partida</button>
+        </div>
       </form>
-
-      <div id="area-jogo" hidden>
-        <div class="placar" role="group" aria-label="Placar da partida">
-          <div class="placar__item">
-            <span class="placar__rotulo">Bandeiras restantes</span>
-            <output id="bandeiras" class="placar__valor">0</output>
-          </div>
-          <div class="placar__item">
-            <span class="placar__rotulo">Tempo</span>
-            <output id="tempo" class="placar__valor">0:00.0</output>
-          </div>
-          <button type="button" class="botao botao--secundario" id="btn-modo-bandeira" aria-pressed="false">
-            Modo bandeira: desligado
-          </button>
-        </div>
-
-        <p id="status" class="status" role="status" aria-live="polite"></p>
-
-        <div class="tabuleiro-rolagem" id="tabuleiro-rolagem" tabindex="-1">
-          <div id="tabuleiro" class="tabuleiro" role="group" aria-label="Tabuleiro do Campo Minado"></div>
-        </div>
-        <p class="ajuda">Clique para abrir, botão direito ou toque longo para bandeira. No teclado: setas para mover, Enter para abrir, F para bandeira.</p>
-      </div>
-      <p id="carregando" class="texto-suave" role="status" hidden>Carregando…</p>
+      <p id="carregando" class="vazio" role="status" hidden>Carregando…</p>
     </section>
 
-    <section class="painel" aria-labelledby="t-recordes">
+    <section class="painel painel--recordes" aria-labelledby="t-recordes">
       <h2 id="t-recordes">Recordes globais</h2>
       <div class="controles controles--linha">
         <div class="campo">
