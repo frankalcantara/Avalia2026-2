@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self' https://cdn.discordapp.com data:; connect-src 'self'; script-src 'self'; style-src 'self'"
+  >
+  <meta
+    name="description"
+    content="Artigos e ideias técnicas da comunidade do Motor de Blog Minimalista Multi-Autor."
+  >
+  <title>Caderno — Motor de Blog Multi-Autor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" id="homeLink" aria-label="Caderno — página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <rect x="3" y="3" width="34" height="34" rx="11" fill="currentColor"></rect>
+            <path
+              d="M13 12.5h14M13 18h14M13 23.5h9"
+              fill="none"
+              stroke="white"
+              stroke-linecap="round"
+              stroke-width="2.5"
+            ></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Caderno</strong>
+          <span>Artigos da comunidade</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <a href="/" id="homeNavLink" aria-current="page">Início</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="auth-loading" id="authLoading" role="status" aria-live="polite">
+          Verificando sessão...
+        </div>
+
+        <div class="auth-guest" id="loggedOutActions">
+          <a
+            class="button button--discord"
+            id="discordLoginLink"
+            href="/api/auth/discord"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M19.7 5.3a18 18 0 0 0-4.4-1.4l-.6 1.2a16.5 16.5 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.4.7 13.4 1.1 17.3a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a12.8 12.8 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12Zm-11.1 9.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"
+              ></path>
+            </svg>
+            Entrar com Discord
+          </a>
+        </div>
+
+        <div class="user-menu" id="userMenu" hidden>
+          <a
+            class="user-profile-link"
+            id="userProfileLink"
+            href="/"
+            aria-label="Abrir perfil do usuário"
+          >
+            <img class="avatar" id="userAvatar" alt="" hidden>
+            <span class="avatar avatar--fallback" id="userAvatarFallback" aria-hidden="true">?</span>
+            <span class="user-name" id="userName">Usuário</span>
+          </a>
+          <button class="button button--quiet" id="logoutButton" type="button">
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="mainContent">
+    <div
+      class="global-message"
+      id="globalMessage"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
+
+    <section class="view home-view" id="homeView" data-view="home" aria-labelledby="homeHeading">
+      <div class="home-intro">
+        <div class="intro-copy">
+          <p class="eyebrow">Conhecimento em construção</p>
+          <h1 id="homeHeading">Ideias, projetos e notas técnicas.</h1>
+          <p class="intro-description">
+            Leituras da comunidade, compartilhadas por quem está aprendendo e criando.
+          </p>
+        </div>
+        <button
+          class="button button--primary"
+          id="newArticleButton"
+          type="button"
+          hidden
+        >
+          Escrever artigo
+        </button>
+      </div>
+
+      <section class="feed-section" aria-labelledby="latestArticlesHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Da comunidade</p>
+            <h2 id="latestArticlesHeading">Artigos recentes</h2>
+          </div>
+          <span class="feed-caption">Novos textos, novas perspectivas.</span>
+        </div>
+
+        <p class="state-message" id="articlesLoading" role="status" aria-live="polite">
+          Carregando artigos...
+        </p>
+
+        <div class="state-message state-message--error" id="articlesError" role="alert" hidden>
+          Não foi possível carregar os artigos. Tente novamente.
+        </div>
+
+        <div class="empty-state" id="articlesEmpty" hidden>
+          <h3>Ainda não há artigos</h3>
+          <p>Quando a comunidade publicar, os textos aparecerão aqui.</p>
+        </div>
+
+        <ol class="article-list" id="articlesList" aria-label="Artigos mais recentes"></ol>
+      </section>
+    </section>
+
+    <section
+      class="view article-view"
+      id="articleView"
+      data-view="article"
+      aria-labelledby="articleTitle"
+      hidden
+    >
+      <a class="back-link" id="articleBackLink" href="/">← Voltar aos artigos</a>
+
+      <p class="state-message" id="articleLoading" role="status" aria-live="polite">
+        Carregando artigo...
+      </p>
+
+      <div class="state-message state-message--error" id="articleError" role="alert" hidden>
+        Não foi possível carregar este artigo.
+      </div>
+
+      <article class="article-detail" id="articleDetail" hidden>
+        <header class="article-header">
+          <div class="article-byline">
+            <a class="author-link" id="articleAuthorLink" href="/" aria-label="Abrir perfil do autor">
+              <img class="avatar" id="articleAuthorAvatar" alt="" hidden>
+              <span
+                class="avatar avatar--fallback"
+                id="articleAuthorAvatarFallback"
+                aria-hidden="true"
+              >?</span>
+              <span id="articleAuthorName">Autor</span>
+            </a>
+            <time class="article-date" id="articleDate"></time>
+          </div>
+
+          <h1 id="articleTitle"></h1>
+
+          <div class="article-owner-actions" id="articleOwnerActions" hidden>
+            <button class="button button--secondary" id="editArticleButton" type="button">
+              Editar
+            </button>
+            <button class="button button--danger" id="deleteArticleButton" type="button">
+              Excluir
+            </button>
+          </div>
+        </header>
+
+        <div class="article-body" id="articleBody"></div>
+
+        <div class="article-engagement">
+          <button
+            class="button button--like"
+            id="likeButton"
+            type="button"
+            aria-pressed="false"
+            aria-label="Curtir artigo"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M20.8 8.8c0 4.2-6.1 8.3-8.1 9.6a1.2 1.2 0 0 1-1.4 0C9.3 17.1 3.2 13 3.2 8.8a4.3 4.3 0 0 1 7.7-2.6l.1.2.1-.2a4.3 4.3 0 0 1 7.7 2.6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              ></path>
+            </svg>
+            <span id="likeCount">0</span>
+            <span class="visually-hidden">curtidas</span>
+          </button>
+
+          <p class="auth-hint" id="likeSignInNotice" hidden>
+            <a href="/api/auth/discord">Entre com Discord</a> para curtir este artigo.
+          </p>
+        </div>
+
+        <section class="comments-section" aria-labelledby="commentsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Conversa</p>
+              <h2 id="commentsHeading">Comentários</h2>
+            </div>
+          </div>
+
+          <p class="state-message" id="commentsLoading" role="status" aria-live="polite">
+            Carregando comentários...
+          </p>
+
+          <div class="state-message state-message--error" id="commentsError" role="alert" hidden>
+            Não foi possível carregar os comentários.
+          </div>
+
+          <p class="empty-state empty-state--compact" id="commentsEmpty" hidden>
+            Ainda não há comentários. Comece a conversa.
+          </p>
+
+          <ol class="comments-list" id="commentsList" aria-label="Comentários em ordem cronológica"></ol>
+
+          <p class="auth-hint" id="commentSignInNotice" hidden>
+            <a href="/api/auth/discord">Entre com Discord</a> para deixar um comentário.
+          </p>
+
+          <form class="comment-form" id="commentForm" hidden>
+            <label for="commentContent">Seu comentário</label>
+            <textarea
+              id="commentContent"
+              name="content"
+              rows="4"
+              maxlength="2000"
+              required
+              placeholder="Escreva algo construtivo..."
+            ></textarea>
+            <div class="form-footer">
+              <p class="form-hint">Até 2.000 caracteres.</p>
+              <button class="button button--primary" id="submitCommentButton" type="submit">
+                Publicar comentário
+              </button>
+            </div>
+            <p class="form-message" id="commentFormMessage" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+      </article>
+    </section>
+
+    <section
+      class="view author-view"
+      id="authorView"
+      data-view="author"
+      aria-labelledby="authorHeading"
+      hidden
+    >
+      <a class="back-link" id="authorBackLink" href="/">← Voltar aos artigos</a>
+
+      <p class="state-message" id="authorLoading" role="status" aria-live="polite">
+        Carregando perfil...
+      </p>
+
+      <div class="state-message state-message--error" id="authorError" role="alert" hidden>
+        Não foi possível carregar este perfil.
+      </div>
+
+      <div class="author-profile" id="authorProfile" hidden>
+        <div class="author-profile-heading">
+          <img class="avatar avatar--large" id="authorAvatar" alt="" hidden>
+          <span
+            class="avatar avatar--fallback avatar--large"
+            id="authorAvatarFallback"
+            aria-hidden="true"
+          >?</span>
+          <div>
+            <p class="eyebrow">Autor da comunidade</p>
+            <h1 id="authorHeading">
+              <span id="authorName">Autor</span>
+            </h1>
+            <p class="author-article-count">
+              <span id="authorArticleCount">0</span>
+              <span id="authorArticleCountLabel">artigos publicados</span>
+            </p>
+          </div>
+        </div>
+
+        <section class="feed-section" aria-labelledby="authorArticlesHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Publicações</p>
+              <h2 id="authorArticlesHeading">Artigos deste autor</h2>
+            </div>
+          </div>
+
+          <div class="empty-state" id="authorArticlesEmpty" hidden>
+            <p>Este autor ainda não publicou artigos.</p>
+          </div>
+
+          <ol class="article-list" id="authorArticlesList" aria-label="Artigos do autor"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section
+      class="editor-section"
+      id="editorSection"
+      aria-labelledby="editorHeading"
+      hidden
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Editor</p>
+          <h2 id="editorHeading">Escrever artigo</h2>
+        </div>
+        <button class="button button--quiet" id="cancelArticleButton" type="button">
+          Cancelar
+        </button>
+      </div>
+
+      <form class="article-form" id="articleForm">
+        <div class="form-field">
+          <label for="articleTitleInput">Título</label>
+          <input
+            id="articleTitleInput"
+            name="title"
+            type="text"
+            maxlength="160"
+            required
+            autocomplete="off"
+            placeholder="Dê um título ao seu artigo"
+          >
+          <p class="form-hint">Até 160 caracteres.</p>
+        </div>
+
+        <div class="form-field">
+          <label for="articleContentInput">Conteúdo</label>
+          <textarea
+            id="articleContentInput"
+            name="content"
+            rows="14"
+            maxlength="20000"
+            required
+            placeholder="Compartilhe suas ideias, aprendizados ou projetos..."
+          ></textarea>
+          <p class="form-hint">Até 20.000 caracteres.</p>
+        </div>
+
+        <div class="form-footer">
+          <p class="form-message" id="articleFormMessage" role="status" aria-live="polite" hidden></p>
+          <button class="button button--primary" id="saveArticleButton" type="submit">
+            Publicar artigo
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="projectFooter">
+    <p>
+      Caderno · Projeto #27 · Turma 2C
+      <span class="footer-divider" aria-hidden="true">·</span>
+      Chave Única:
+      <code>E26-2C-2137-5951-5D9F-CDAE</code>
+    </p>
+    <p>Licenciado sob MIT</p>
+  </footer>
+
+  <template id="articleCardTemplate">
+    <li class="article-card">
+      <article>
+        <a class="article-card-link" data-article-link href="/">
+          <h3 data-article-title></h3>
+        </a>
+        <p class="article-excerpt" data-article-excerpt></p>
+        <div class="article-card-meta">
+          <a class="author-link" data-author-link href="/">
+            <img class="avatar avatar--small" data-author-avatar alt="" hidden>
+            <span class="avatar avatar--fallback avatar--small" data-author-avatar-fallback aria-hidden="true">?</span>
+            <span data-author-name></span>
+          </a>
+          <time class="article-date" data-article-date></time>
+        </div>
+      </article>
+    </li>
+  </template>
+
+  <template id="commentTemplate">
+    <li class="comment-item">
+      <article>
+        <header class="comment-header">
+          <a class="author-link" data-comment-author-link href="/">
+            <img class="avatar avatar--small" data-comment-avatar alt="" hidden>
+            <span class="avatar avatar--fallback avatar--small" data-comment-avatar-fallback aria-hidden="true">?</span>
+            <span data-comment-author></span>
+          </a>
+          <time class="comment-date" data-comment-date></time>
+        </header>
+        <p class="comment-content" data-comment-content></p>
+      </article>
+    </li>
+  </template>
+</body>
+</html>
