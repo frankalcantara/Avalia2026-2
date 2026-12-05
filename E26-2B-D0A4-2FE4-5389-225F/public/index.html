@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Catálogo de objetos perdidos e encontrados no campus, com login pelo Discord e reivindicação de itens.">
+  <title>Vitrine de Achados e Perdidos do Campus</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo-interno">
+      <a class="marca" href="/">
+        <svg class="marca-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M20 20l-4-4"/></svg>
+        <span class="marca-texto">Achados e Perdidos <small>do Campus</small></span>
+      </a>
+
+      <nav class="topo-nav" aria-label="Principal">
+        <a href="#vitrine">Vitrine</a>
+        <a href="#minhas" id="nav-minhas" hidden>Minhas reivindicações</a>
+      </nav>
+
+      <div class="conta" id="conta">
+        <a class="btn btn-discord" id="btn-entrar" href="/api/auth/discord">Entrar com Discord</a>
+        <div class="perfil" id="perfil" hidden>
+          <span id="perfil-avatar"></span>
+          <div class="perfil-texto">
+            <strong id="perfil-nome"></strong>
+            <small id="perfil-id"></small>
+          </div>
+          <button type="button" class="btn btn-secundario btn-pequeno" id="btn-sair">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="container avisos" id="avisos" aria-live="polite"></div>
+
+    <noscript>
+      <div class="container">
+        <p class="aviso aviso-erro">Esta página precisa de JavaScript para listar e filtrar os itens.</p>
+      </div>
+    </noscript>
+
+    <section class="container hero" aria-labelledby="titulo-pagina">
+      <div class="hero-texto">
+        <h1 id="titulo-pagina">Vitrine de Achados e Perdidos do Campus</h1>
+        <p>Perdeu ou encontrou algo nas dependências da universidade? Veja os itens cadastrados, filtre por categoria, local e data e combine a devolução pelo Discord.</p>
+      </div>
+      <div class="hero-acoes">
+        <button type="button" class="btn btn-primario" id="btn-novo" hidden>+ Cadastrar item</button>
+        <div class="convite" id="convite">
+          <p>Para cadastrar um item ou reivindicar um achado, entre com o seu Discord. Qualquer pessoa pode ver a vitrine.</p>
+          <a class="btn btn-discord" href="/api/auth/discord">Entrar com Discord</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="vitrine" aria-labelledby="titulo-vitrine">
+      <h2 id="titulo-vitrine" class="sr-only">Itens perdidos e encontrados</h2>
+
+      <form class="filtros" id="filtros" role="search" aria-label="Filtros da vitrine" autocomplete="off">
+        <div class="filtros-linha">
+          <div class="grupo">
+            <span class="rotulo" id="rotulo-tipo">Tipo</span>
+            <div class="pilulas" id="filtro-tipo" role="group" aria-labelledby="rotulo-tipo">
+              <button type="button" class="pilula" data-valor="" aria-pressed="true"><span>Todos</span> <span class="cont"></span></button>
+              <button type="button" class="pilula pilula-perdi" data-valor="perdi" aria-pressed="false"><span>Perdi</span> <span class="cont"></span></button>
+              <button type="button" class="pilula pilula-encontrei" data-valor="encontrei" aria-pressed="false"><span>Encontrei</span> <span class="cont"></span></button>
+            </div>
+          </div>
+
+          <div class="grupo grupo-largo">
+            <span class="rotulo" id="rotulo-categoria">Categoria</span>
+            <div class="pilulas" id="filtro-categoria" role="group" aria-labelledby="rotulo-categoria">
+              <button type="button" class="pilula" data-valor="" aria-pressed="true"><span>Todas</span> <span class="cont"></span></button>
+              <button type="button" class="pilula" data-valor="eletronicos" aria-pressed="false"><span>Eletrônicos</span> <span class="cont"></span></button>
+              <button type="button" class="pilula" data-valor="documentos" aria-pressed="false"><span>Documentos</span> <span class="cont"></span></button>
+              <button type="button" class="pilula" data-valor="garrafas" aria-pressed="false"><span>Garrafas</span> <span class="cont"></span></button>
+              <button type="button" class="pilula" data-valor="vestuario" aria-pressed="false"><span>Vestuário</span> <span class="cont"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filtros-linha filtros-campos">
+          <div class="campo campo-busca">
+            <label for="f-q">Buscar</label>
+            <input type="search" id="f-q" name="q" maxlength="100" placeholder="Título, local ou descrição">
+          </div>
+          <div class="campo">
+            <label for="f-local">Local</label>
+            <input type="text" id="f-local" name="local" maxlength="120" placeholder="Ex.: Biblioteca">
+          </div>
+          <div class="campo">
+            <label for="f-status">Status</label>
+            <select id="f-status" name="status">
+              <option value="ativos">Ativos (abertos e em devolução)</option>
+              <option value="todos">Todos os status</option>
+              <option value="aberto">Abertos</option>
+              <option value="em_devolucao">Em devolução</option>
+              <option value="encerrado">Encerrados</option>
+            </select>
+          </div>
+          <div class="campo campo-data">
+            <label for="f-de">Ocorrido de</label>
+            <input type="date" id="f-de" name="de">
+          </div>
+          <div class="campo campo-data">
+            <label for="f-ate">até</label>
+            <input type="date" id="f-ate" name="ate">
+          </div>
+          <div class="campo campo-limpar">
+            <button type="button" class="btn btn-secundario" id="btn-limpar" disabled>Limpar filtros</button>
+          </div>
+        </div>
+      </form>
+
+      <p class="resumo" id="resumo" aria-live="polite"></p>
+      <div class="grade" id="grade" aria-busy="true"></div>
+      <div id="estado-grade"></div>
+    </section>
+
+    <section class="container" id="minhas" aria-labelledby="titulo-minhas" hidden>
+      <h2 id="titulo-minhas">Minhas reivindicações</h2>
+      <p class="intro-secao">Os contatos do Discord aparecem para as duas partes depois que o autor aceitar a reivindicação, para combinarem a devolução. Depois da entrega, marque como concluída.</p>
+
+      <div class="duas-colunas">
+        <div>
+          <h3 id="titulo-feitas">Que eu abri</h3>
+          <div class="lista-claims" id="lista-feitas"></div>
+        </div>
+        <div>
+          <h3 id="titulo-recebidas">Recebidas nos meus itens</h3>
+          <div class="lista-claims" id="lista-recebidas"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialogo" id="dlg-cadastro" aria-labelledby="cadastro-titulo">
+    <div class="dialogo-quadro">
+      <header class="dialogo-topo">
+        <h2 id="cadastro-titulo">Cadastrar item</h2>
+        <button type="button" class="btn-fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <form id="form-item" novalidate>
+        <div class="dialogo-corpo">
+          <div class="aviso-form" id="cadastro-aviso" aria-live="polite"></div>
+
+          <fieldset class="campo-grupo">
+            <legend>Você perdeu ou encontrou?</legend>
+            <div class="opcoes-tipo">
+              <label class="opcao-tipo opcao-perdi">
+                <input type="radio" name="tipo" value="perdi" aria-describedby="erro-tipo">
+                <span>Perdi</span>
+              </label>
+              <label class="opcao-tipo opcao-encontrei">
+                <input type="radio" name="tipo" value="encontrei" aria-describedby="erro-tipo">
+                <span>Encontrei</span>
+              </label>
+            </div>
+            <p class="erro-campo" id="erro-tipo" hidden></p>
+          </fieldset>
+
+          <div class="campo">
+            <label for="n-categoria">Categoria</label>
+            <select id="n-categoria" name="categoria" aria-describedby="erro-categoria">
+              <option value="">Selecione…</option>
+              <option value="eletronicos">Eletrônicos</option>
+              <option value="documentos">Documentos</option>
+              <option value="garrafas">Garrafas</option>
+              <option value="vestuario">Vestuário</option>
+            </select>
+            <p class="erro-campo" id="erro-categoria" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="n-titulo">Título</label>
+            <input type="text" id="n-titulo" name="titulo" maxlength="80" aria-describedby="ajuda-titulo erro-titulo" placeholder="Ex.: Garrafa térmica azul">
+            <p class="ajuda" id="ajuda-titulo">De 3 a 80 caracteres.</p>
+            <p class="erro-campo" id="erro-titulo" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="n-local">Local exato</label>
+            <input type="text" id="n-local" name="local" maxlength="120" aria-describedby="ajuda-local erro-local" placeholder="Ex.: Bloco B, sala 204, 2º andar">
+            <p class="ajuda" id="ajuda-local">Prédio, sala e andar, de 3 a 120 caracteres.</p>
+            <p class="erro-campo" id="erro-local" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="n-data">Data em que perdeu ou encontrou</label>
+            <input type="date" id="n-data" name="data_ocorrencia" min="2020-01-01" aria-describedby="erro-data_ocorrencia">
+            <p class="erro-campo" id="erro-data_ocorrencia" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="n-descricao">Descrição</label>
+            <textarea id="n-descricao" name="descricao" rows="5" maxlength="1000" aria-describedby="ajuda-descricao erro-descricao" placeholder="Cor, marca, detalhes que ajudem a reconhecer o item. Evite informar dados que só o dono saberia."></textarea>
+            <p class="ajuda" id="ajuda-descricao">De 10 a 1000 caracteres. <span id="contador-descricao">0/1000</span></p>
+            <p class="erro-campo" id="erro-descricao" hidden></p>
+          </div>
+        </div>
+        <footer class="dialogo-rodape">
+          <button type="button" class="btn btn-secundario" data-fechar>Cancelar</button>
+          <button type="submit" class="btn btn-primario" id="btn-salvar-item">Cadastrar item</button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="dialogo" id="dlg-detalhe" aria-labelledby="detalhe-titulo">
+    <div class="dialogo-quadro">
+      <header class="dialogo-topo">
+        <h2 id="detalhe-titulo">Detalhe do item</h2>
+        <button type="button" class="btn-fechar" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="dialogo-corpo">
+        <div class="aviso-form" id="detalhe-aviso" aria-live="polite"></div>
+        <div id="detalhe-corpo"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="container">
+      <p class="rodape-chave">Chave do projeto: E26-2B-D0A4-2FE4-5389-225F</p>
+      <p>Projeto #34 · Exame Projetos 2026 · João Pedro Sehnem Scheuer · Licença MIT</p>
+    </div>
+  </footer>
+</body>
+</html>
