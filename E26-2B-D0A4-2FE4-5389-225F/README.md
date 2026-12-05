@@ -66,14 +66,17 @@ O `wrangler.jsonc` é a fonte da verdade da configuração do Pages: o binding `
    - copie o **Client ID** para `vars.DISCORD_CLIENT_ID` no `wrangler.jsonc`;
    - gere o **Client Secret** e guarde-o, sem colocá-lo em nenhum arquivo;
    - adicione o Redirect `https://e26-2b-d0a4-2fe4-5389-225f.pages.dev/api/auth/discord/callback`.
-3. Faça commit e push do `wrangler.jsonc` atualizado.
-4. **Pages:** Workers & Pages → Create → Pages → Connect to Git → fork `Avalia2026-2-`.
-   - Project name: `e26-2b-d0a4-2fe4-5389-225f`
-   - Production branch: `main`
-   - Root directory: `E26-2B-D0A4-2FE4-5389-225F`
-   - Build command: vazio
-   - Build output directory: `public`
-5. **Segredo:** no projeto Pages → Settings → Variables and Secrets → Add, com tipo **Secret**, nome
-   `DISCORD_CLIENT_SECRET` e o valor do passo 2, para Production.
-6. Faça um novo deploy (Deployments → Retry deployment) para o segredo valer.
-7. Na raiz do repositório: `node validar-local.mjs E26-2B-D0A4-2FE4-5389-225F`.
+3. **Pages (Direct Upload com o Wrangler)**, dentro desta pasta:
+   ```powershell
+   npx wrangler@4 login
+   npx wrangler@4 pages project create e26-2b-d0a4-2fe4-5389-225f --production-branch main
+   npx wrangler@4 pages deploy --branch main
+   ```
+   O `pages deploy` publica a pasta `public/` e compila `functions/` com o binding `DB` e a variável
+   `DISCORD_CLIENT_ID` do `wrangler.jsonc`. Esta entrega usa Direct Upload; a integração com o Git também
+   funciona, com Root directory `E26-2B-D0A4-2FE4-5389-225F` e Build output directory `public`.
+4. **Segredo:** no projeto Pages → Settings → Variables and Secrets → Add, com tipo **Secret**, nome
+   `DISCORD_CLIENT_SECRET` e o valor do passo 2, para Production. Outra opção é
+   `npx wrangler@4 pages secret put DISCORD_CLIENT_SECRET --project-name e26-2b-d0a4-2fe4-5389-225f`.
+5. Publique de novo (`npx wrangler@4 pages deploy --branch main`) para o segredo valer.
+6. Na raiz do repositório: `node validar-local.mjs E26-2B-D0A4-2FE4-5389-225F`.
