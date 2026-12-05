@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "projeto-e26-2b-d0a4-2fe4-5389-225f",
+  "name": "e26-2b-d0a4-2fe4-5389-225f",
   "compatibility_date": "2026-03-01",
   "pages_build_output_dir": "./public",
   // Client ID do Discord (público). O DISCORD_CLIENT_SECRET fica só como Secret no painel da Cloudflare.
