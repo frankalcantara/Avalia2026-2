@@ -1,0 +1,9 @@
+{
+  "name": "vitrine-achados-perdidos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "dev": "node dev/servidor-local.mjs"
+  }
+}
