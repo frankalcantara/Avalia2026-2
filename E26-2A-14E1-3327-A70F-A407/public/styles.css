@@ -1,0 +1,368 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Regra do projeto: textos sem sombras ou filtros */
+h1, h2, h3, p, span, label, button,
+input, textarea, code, strong, a, footer {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172033;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Cabeçalho */
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 1.5rem;
+}
+
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.topbar h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.discord-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Conteúdo principal */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.welcome-section {
+  margin-bottom: 1.5rem;
+}
+
+.welcome-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.welcome-section p,
+.desc {
+  color: #64748b;
+}
+
+/* Cartões */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Indicadores do painel */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.summary-card p {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 1.7rem;
+  color: #1d4ed8;
+  margin-top: 0.35rem;
+}
+
+/* Formulários */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+form {
+  width: 100%;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.input-text {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Botões */
+
+button,
+.btn-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover,
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* Cronômetro */
+
+.timer-display {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #2563eb;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#timerStatus {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+/* Listas e registros */
+
+.records-list,
+#projectsList,
+#modulesList,
+#entriesList,
+#moduleAnalytics,
+#phaseAnalytics,
+#userAnalytics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.records-list {
+  list-style: none;
+}
+
+.records-list li,
+.record-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.record-item strong {
+  display: block;
+  color: #1e40af;
+  margin-bottom: 0.35rem;
+}
+
+/* Mensagens */
+
+#statusMessage {
+  margin-top: 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Etiquetas */
+
+.pill {
+  display: inline-block;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* Rodapé */
+
+footer {
+  text-align: center;
+  padding: 1.25rem;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* Adaptação para tablets */
+
+@media (max-width: 850px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 600px) {
+  main {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .topbar {
+    padding: 1rem;
+  }
+
+  .topbar-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.45rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .summary-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-display {
+    font-size: 2.2rem;
+  }
+
+  button,
+  .btn-primary {
+    width: 100%;
+  }
+}

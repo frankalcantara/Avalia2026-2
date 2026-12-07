@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de apontamento de horas para equipes de desenvolvimento de software.">
+  <title>Timesheet | Projeto #40</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <strong>Timesheet</strong>
+        <span>Projeto #40 · Gestão de horas</span>
+      </div>
+
+      <div class="discord-badge" id="discordProfile">
+        <a id="discordLoginLink" href="/api/auth/discord">
+          <span id="discordUserText">Entrar com Discord</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="welcome-section">
+      <span class="pill">Exame / Recuperação · Projeto #40</span>
+      <h1>Controle de horas de desenvolvimento</h1>
+      <p>
+        Organize projetos, acompanhe o tempo trabalhado e compare
+        as horas planejadas com as horas realizadas pela equipe.
+      </p>
+      <p id="statusMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="loginNotice">
+      <h2>Entre para começar</h2>
+      <p>Faça login com sua conta Discord para acessar os projetos e registrar suas horas.</p>
+      <a class="btn-primary" href="/api/auth/discord">Entrar com Discord</a>
+    </section>
+
+    <div id="appContent" hidden>
+      <section class="summary-grid" aria-label="Resumo de horas">
+        <article class="card summary-card">
+          <span>Minhas horas</span>
+          <strong id="personalHours">0,00 h</strong>
+        </article>
+
+        <article class="card summary-card">
+          <span>Horas da equipe</span>
+          <strong id="teamHours">0,00 h</strong>
+        </article>
+
+        <article class="card summary-card">
+          <span>Pessoas na equipe</span>
+          <strong id="teamUsers">0</strong>
+        </article>
+
+        <article class="card summary-card">
+          <span>Apontamentos</span>
+          <strong id="teamEntries">0</strong>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Meus projetos</h2>
+        <form id="projectForm" class="form-grid">
+          <label>
+            Nome do projeto
+            <input class="input-text" id="projectName" maxlength="100"
+              placeholder="Ex.: Sistema de gerenciamento" required>
+          </label>
+
+          <label>
+            Descrição
+            <input class="input-text" id="projectDescription" maxlength="500"
+              placeholder="Descreva o projeto">
+          </label>
+
+          <button class="btn-primary" type="submit">Criar projeto</button>
+        </form>
+
+        <div id="projectsList" class="records-list">
+          Nenhum projeto carregado.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Módulos do projeto</h2>
+        <form id="moduleForm" class="form-grid">
+          <label>
+            Projeto
+            <select class="input-text" id="moduleProject" required>
+              <option value="">Selecione um projeto</option>
+            </select>
+          </label>
+
+          <label>
+            Nome do módulo
+            <input class="input-text" id="moduleName" maxlength="100"
+              placeholder="Ex.: Sistema de login" required>
+          </label>
+
+          <label>
+            Horas estimadas
+            <input class="input-text" id="moduleEstimate" type="number"
+              min="0" max="10000" step="0.25" value="0" required>
+          </label>
+
+          <button class="btn-primary" type="submit">Cadastrar módulo</button>
+        </form>
+
+        <div id="modulesList" class="records-list">
+          Selecione um projeto para visualizar os módulos.
+        </div>
+      </section>
+
+      <section class="card timer-card">
+        <h2>Cronômetro de trabalho</h2>
+        <p>Inicie o cronômetro quando começar uma atividade e pare quando terminar.</p>
+
+        <form id="timerForm" class="form-grid">
+          <label>
+            Projeto
+            <select class="input-text" id="timerProject" required>
+              <option value="">Selecione um projeto</option>
+            </select>
+          </label>
+
+          <label>
+            Módulo
+            <select class="input-text" id="timerModule" required>
+              <option value="">Selecione um módulo</option>
+            </select>
+          </label>
+
+          <label>
+            Fase
+            <select class="input-text" id="timerPhase" required>
+              <option value="Requirements">Requisitos</option>
+              <option value="Architecture">Arquitetura</option>
+              <option value="Coding">Codificação</option>
+              <option value="Tests">Testes</option>
+            </select>
+          </label>
+
+          <label>
+            Descrição da atividade
+            <input class="input-text" id="timerDescription" maxlength="500"
+              placeholder="Ex.: Desenvolver tela de login" required>
+          </label>
+
+          <button class="btn-primary" id="startTimerBtn" type="submit">
+            Iniciar cronômetro
+          </button>
+        </form>
+
+        <div id="timerDisplay" class="timer-display">00:00:00</div>
+        <p id="timerStatus" role="status" aria-live="polite">
+          Nenhum cronômetro em andamento.
+        </p>
+
+        <button class="btn-danger" id="stopTimerBtn" type="button" disabled>
+          Parar e salvar horas
+        </button>
+      </section>
+
+      <section class="card">
+        <h2>Apontamento manual</h2>
+        <p>Registre horas trabalhadas anteriormente.</p>
+
+        <form id="manualForm" class="form-grid">
+          <label>
+            Projeto
+            <select class="input-text" id="manualProject" required>
+              <option value="">Selecione um projeto</option>
+            </select>
+          </label>
+
+          <label>
+            Módulo
+            <select class="input-text" id="manualModule" required>
+              <option value="">Selecione um módulo</option>
+            </select>
+          </label>
+
+          <label>
+            Fase
+            <select class="input-text" id="manualPhase" required>
+              <option value="Requirements">Requisitos</option>
+              <option value="Architecture">Arquitetura</option>
+              <option value="Coding">Codificação</option>
+              <option value="Tests">Testes</option>
+            </select>
+          </label>
+
+          <label>
+            Descrição
+            <input class="input-text" id="manualDescription" maxlength="500"
+              placeholder="Descreva o trabalho realizado" required>
+          </label>
+
+          <label>
+            Início
+            <input class="input-text" id="manualStart" type="datetime-local" required>
+          </label>
+
+          <label>
+            Término
+            <input class="input-text" id="manualEnd" type="datetime-local" required>
+          </label>
+
+          <button class="btn-primary" type="submit">Salvar apontamento</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Painel analítico</h2>
+
+        <label>
+          Filtrar por projeto
+          <select class="input-text" id="analyticsProject">
+            <option value="">Todos os projetos</option>
+          </select>
+        </label>
+
+        <h3>Horas por módulo</h3>
+        <div id="moduleAnalytics" class="records-list">
+          Carregando relatórios...
+        </div>
+
+        <h3>Horas por fase</h3>
+        <div id="phaseAnalytics" class="records-list">
+          Carregando fases...
+        </div>
+
+        <h3>Horas por integrante</h3>
+        <div id="userAnalytics" class="records-list">
+          Carregando equipe...
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Histórico de apontamentos</h2>
+        <div id="entriesList" class="records-list">
+          Carregando apontamentos...
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="projectFooter">
+    Chave Única de Auditoria:
+    <code>E26-2A-14E1-3327-A70F-A407</code>
+    · Turma 2A · Licenciado sob MIT
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
