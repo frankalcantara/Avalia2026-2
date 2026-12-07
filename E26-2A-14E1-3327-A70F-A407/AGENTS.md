@@ -1,34 +1,94 @@
-# Documentação de Engenharia de Agentes e Harness (E26-2A-14E1-3327-A70F-A407)
 
-> **Requisito da Rubrica (25 pontos):** Uso obrigatório de no mínimo **3 agentes diferentes** (sendo obrigatoriamente **1 agente dedicado a teste e validação**), documentando em qual *harness* operaram e relacionando as *skills* na pasta `skills/`.
+# Documentação de Engenharia de Agentes e Harness
+## Projeto #40 — Timesheet
 
-## 1. Ambiente de Orquestração (Harness Utilizado)
+**Chave:** E26-2A-14E1-3327-A70F-A407
 
-- **Harness Principal:** *(Descreva aqui qual harness foi utilizado, ex: Antigravity / Claude Code / Cursor / Cline / GitHub Copilot Workspace / OpenHands)*
-- **Modelo(s) Base:** *(Informe os modelos utilizados pelos agentes)*
-- **Estratégia de Coordenação:** Os agentes operaram de forma modular sobre a subpasta `E26-2A-14E1-3327-A70F-A407/`, compartilhando especificações de banco de dados D1, contratos JSON das Cloudflare Pages Functions e verificação automatizada via `validar-local.mjs`.
+## 1. Ambiente de desenvolvimento
 
----
+- **Ferramenta utilizada:** ChatGPT.
+- **Harness:** interface web do ChatGPT.
+- **Modelo base:** GPT-6.
+- **Coordenação:** desenvolvimento conduzido em etapas, com apoio do ChatGPT para planejamento, implementação, revisão e validação.
+- **Observação:** os três papéis descritos abaixo representam frentes de trabalho conduzidas com o mesmo assistente. Não foram utilizados três agentes independentes nem três harnesses distintos.
 
-## 2. Agentes Criados e Responsabilidades (Mínimo de 3 Agentes)
+## 2. Papéis de trabalho
 
-### Agente 1: Arquiteto Serverless, Cloudflare D1 e Segurança Discord OAuth2
-- **Papel:** Modelagem do esquema relacional SQLite no Cloudflare D1 (`migrations/0001_init.sql`), implementação do fluxo de autenticação Discord OAuth2 e validação das regras de negócio no servidor (`functions/`).
-- **Skill Utilizada:** [`skills/serverless-d1-discord/SKILL.md`](./skills/serverless-d1-discord/SKILL.md)
-- **Entregas Realizadas:**
-  - Estruturação das tabelas e índices no Cloudflare D1.
-  - Proteção das rotas serverless contra manipulação no cliente.
+### Papel 1 — Arquitetura Serverless e Segurança
 
-### Agente 2: Especialista em Interface Web Vanilla (HTML5, CSS3 e DOM)
-- **Papel:** Construção da interface responsiva e acessível utilizando exclusivamente HTML5 semântico, CSS3 moderno (sem sombras em fontes) e JavaScript puro (Vanilla JS), consumindo as rotas serverless via `fetch`.
-- **Skill Utilizada:** [`skills/vanilla-dom-ui/SKILL.md`](./skills/vanilla-dom-ui/SKILL.md)
-- **Entregas Realizadas:**
-  - Componentes visuais em `public/index.html`, `public/styles.css` e `public/app.js`.
-  - Inclusão do cabeçalho de perfil do Discord (`user_id`, nome e avatar) e rodapé oficial com a Chave Única `E26-2A-14E1-3327-A70F-A407`.
+**Responsabilidades:**
+- Planejamento da estrutura do banco Cloudflare D1.
+- Organização das rotas Cloudflare Pages Functions.
+- Implementação da autenticação Discord OAuth2.
+- Planejamento das regras de acesso e persistência.
 
-### Agente 3: Agente de Teste, Auditoria de Segurança e Validação (Obrigatório)
-- **Papel:** Verificação independente de ponta a ponta: inspeção de contratos de API, tentativa de contorno das validações do servidor, auditoria da rubrica de 100 pontos e execução de testes funcionais.
-- **Skill Utilizada:** [`skills/teste-validacao/SKILL.md`](./skills/teste-validacao/SKILL.md)
-- **Entregas Realizadas:**
-  - Bateria de verificação de integridade dos endpoints e conformidade com a rubrica (`validar-local.mjs` e casos de teste documentados abaixo).
-  - Relatório de validação confirmando ausência de frameworks proibidos, presença da licença MIT e funcionamento no Cloudflare.
+**Skill de referência:**
+`skills/serverless-d1-discord/SKILL.md`
+
+**Entregas relacionadas:**
+- `migrations/0001_init.sql`
+- `migrations/0002_timesheet.sql`
+- `functions/_lib/session.js`
+- `functions/api/auth/`
+- `functions/api/status.js`
+
+### Papel 2 — Desenvolvimento da Interface Web
+
+**Responsabilidades:**
+- Construção da interface com HTML5, CSS3 e JavaScript puro.
+- Integração da interface com as APIs.
+- Implementação de projetos, módulos, cronômetro e apontamentos manuais.
+- Construção do painel analítico.
+
+**Skill de referência:**
+`skills/vanilla-dom-ui/SKILL.md`
+
+**Entregas relacionadas:**
+- `public/index.html`
+- `public/styles.css`
+- `public/app.js`
+
+### Papel 3 — Testes e Validação
+
+**Responsabilidades:**
+- Verificação da sintaxe dos arquivos JavaScript.
+- Execução do validador oficial do projeto.
+- Testes funcionais de cadastro de projetos e módulos.
+- Testes de cronômetro, apontamentos manuais e painel analítico.
+
+**Skill de referência:**
+`skills/teste-validacao/SKILL.md`
+
+**Verificações realizadas:**
+- Validador local: 9 de 9 verificações aprovadas.
+- Verificação sintática dos arquivos JavaScript: aprovada.
+- Testes funcionais realizados na aplicação publicada.
+- Banco D1 remoto e autenticação Discord verificados.
+
+**Limitação:** essas verificações foram conduzidas com auxílio do mesmo ChatGPT, não por um agente de testes independente.
+
+## 3. Ferramentas e tecnologias
+
+- HTML5
+- CSS3
+- JavaScript Vanilla
+- Cloudflare Pages
+- Cloudflare Pages Functions
+- Cloudflare D1
+- Discord OAuth2
+- Git e GitHub
+- Wrangler CLI
+
+## 4. Organização das Skills
+
+- `skills/serverless-d1-discord/SKILL.md`: orientação para backend, D1 e autenticação.
+- `skills/vanilla-dom-ui/SKILL.md`: orientação para interface sem frameworks.
+- `skills/teste-validacao/SKILL.md`: critérios de testes e validação.
+
+## 5. Resultado da validação
+
+O projeto passou pelas nove verificações do script `validar-local.mjs`.
+
+Também foram realizados testes funcionais na aplicação publicada, incluindo cadastro de projeto, cadastro de módulo, cronômetro, apontamentos manuais e análise das horas por fase e integrante.
+
+A aprovação dessas verificações não representa, por si só, comprovação do requisito de três agentes independentes.
