@@ -6,7 +6,7 @@
 - [x] Projeto enviado à pasta da chave na branch main do fork público.
 - [x] README.md, LICENSE, AGENTS.md e as três skills estão incluídos.
 - [ ] CLI oficial: KEY_REGEX aceita somente P26/T26, embora o exame use E26. Pedir instruções ou scripts atualizados ao professor; não afirmar aprovação.
-- [ ] PR ao repositório oficial ainda não aberto, aguardando orientação para validar a chave E26.
+- [x] [PR #125](https://github.com/frankalcantara/Avalia2026-2/pull/125) aberto no repositório oficial; aguarda revisão. A CLI completa continua pendente, pois rejeita chaves E26.
 
 ## Código e estrutura
 
@@ -28,4 +28,5 @@
 
 ## Resultado atual
 
-O fork está público e o Cloudflare confirmou o deploy. O que impede fechar a entrega acadêmica é a incompatibilidade da ferramenta oficial com a chave E26; o PR permanece pendente dessa orientação.
+O fork está público e o Cloudflare confirmou o deploy. O PR #125 está aberto no repositório oficial e aguarda revisão. A CLI completa ainda depende de orientação do professor ou atualização do validador para aceitar a chave E26.
+

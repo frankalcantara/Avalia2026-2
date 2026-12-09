@@ -29,4 +29,5 @@ O material oficial anuncia chaves E26, mas iniciar.mjs e validar-local.mjs aceit
 
 ## Limites desta revisão
 
-A página pública abriu e o Cloudflare confirmou o deploy, mas o fluxo de login, as chamadas autenticadas, gravação de reservas e conflito entre reservas não foram percorridos ponta a ponta. O PR para o repositório oficial ainda não foi aberto enquanto falta orientação sobre a CLI para E26.
+A página pública abriu e o Cloudflare confirmou o deploy, mas o fluxo de login, as chamadas autenticadas, gravação de reservas e conflito entre reservas não foram percorridos ponta a ponta. O [PR #125](https://github.com/frankalcantara/Avalia2026-2/pull/125) foi aberto no repositório oficial e aguarda revisão. A CLI completa segue pendente de orientação sobre o suporte à chave E26.
+

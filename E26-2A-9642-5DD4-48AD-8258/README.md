@@ -2,7 +2,7 @@
 
 Sistema de agendamento online para uma barbearia local. O site usa HTML, CSS e JavaScript puro; as rotas serverless validam as reservas e gravam os dados no Cloudflare D1.
 
-> **Estado publicado:** chave oficial E26-2A-9642-5DD4-48AD-8258; o site já está no ar. Pages, banco D1 e login Discord foram configurados. Ainda falta resolver com o professor a incompatibilidade da CLI oficial com chaves E26.
+> **Estado publicado:** chave oficial E26-2A-9642-5DD4-48AD-8258; o site já está no ar. Pages, banco D1 e login Discord foram configurados. O PR #125 foi aberto no repositório oficial. A incompatibilidade da CLI oficial com chaves E26 está documentada e aguarda orientação do professor ou atualização do validador.
 
 ## O que o sistema oferece
 
@@ -37,7 +37,7 @@ O README do repositório oficial descreve chaves `E26-...` para o exame, mas os 
 
 - O README oficial descreve chaves E26, mas iniciar.mjs e validar-local.mjs aceitam apenas P26 e T26. A CLI oficial rejeita esta chave. Não afirmar que ela passou; solicitar ao professor a versão atualizada ou as instruções corretas.
 - O login e as reservas não foram percorridos ponta a ponta depois da configuração.
-- O PR para o repositório oficial ainda não foi aberto, pois a validação da chave E26 precisa de orientação do professor.
+- [PR #125](https://github.com/frankalcantara/Avalia2026-2/pull/125) aberto no repositório oficial; aguarda revisão. A CLI completa continua pendente por rejeitar o prefixo E26.
 
 ## Rotas principais
 
@@ -51,6 +51,7 @@ O README do repositório oficial descreve chaves `E26-...` para o exame, mas os 
 - `POST /api/auth/logout`
 
 As reservas usam o fuso `America/Sao_Paulo`. O servidor valida serviço, data, horário, duração, sessão e conflitos antes de confirmar a reserva.
+
 
 
 
