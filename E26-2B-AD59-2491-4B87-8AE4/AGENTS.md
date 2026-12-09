@@ -1,34 +1,46 @@
 # Documentação de Engenharia de Agentes e Harness (E26-2B-AD59-2491-4B87-8AE4)
 
-> **Requisito da Rubrica (25 pontos):** Uso obrigatório de no mínimo **3 agentes diferentes** (sendo obrigatoriamente **1 agente dedicado a teste e validação**), documentando em qual *harness* operaram e relacionando as *skills* na pasta `skills/`.
+> Projeto #10: Rastreador de Hábitos (Habit Tracker). Exame individual do aluno Eduardo Alves Teixeira, Turma 2B.
 
 ## 1. Ambiente de Orquestração (Harness Utilizado)
 
-- **Harness Principal:** *(Descreva aqui qual harness foi utilizado, ex: Antigravity / Claude Code / Cursor / Cline / GitHub Copilot Workspace / OpenHands)*
-- **Modelo(s) Base:** *(Informe os modelos utilizados pelos agentes)*
-- **Estratégia de Coordenação:** Os agentes operaram de forma modular sobre a subpasta `E26-2B-AD59-2491-4B87-8AE4/`, compartilhando especificações de banco de dados D1, contratos JSON das Cloudflare Pages Functions e verificação automatizada via `validar-local.mjs`.
+- **Harness Principal:** interface de chat do Claude (claude.ai), usada como assistente de programação, com execução e testes feitos por mim no meu computador (Git Bash, Node.js, Wrangler).
+- **Modelo Base:** Claude (Anthropic).
+- **Estratégia de Coordenação:** o trabalho foi dividido em três papéis, cada um guiado por uma skill versionada em `skills/`. Eu li, entendi, colei, executei e testei cada parte, e decidi o que entrava no projeto.
 
 ---
 
-## 2. Agentes Criados e Responsabilidades (Mínimo de 3 Agentes)
+## 2. Agentes e Responsabilidades
 
-### Agente 1: Arquiteto Serverless, Cloudflare D1 e Segurança Discord OAuth2
-- **Papel:** Modelagem do esquema relacional SQLite no Cloudflare D1 (`migrations/0001_init.sql`), implementação do fluxo de autenticação Discord OAuth2 e validação das regras de negócio no servidor (`functions/`).
-- **Skill Utilizada:** [`skills/serverless-d1-discord/SKILL.md`](./skills/serverless-d1-discord/SKILL.md)
-- **Entregas Realizadas:**
-  - Estruturação das tabelas e índices no Cloudflare D1.
-  - Proteção das rotas serverless contra manipulação no cliente.
+### Agente 1: Arquiteto Serverless, Cloudflare D1 e Discord OAuth2
+- **Papel:** esquema do banco, autenticação Discord e API REST.
+- **Skill:** [`skills/serverless-d1-discord/SKILL.md`](./skills/serverless-d1-discord/SKILL.md)
+- **Entregas:**
+  - `migrations/0002_habitos.sql`: tabelas `sessions`, `habits` e `completions`.
+  - Login com Discord com `state` anti-falsificação e sessão por token aleatório guardado no D1.
+  - Endpoints em `functions/api/`: `me`, `habits`, `habits/[id]`, `completions` e `stats`.
+  - Cálculo de streak máximo, streak atual e taxa mensal feito no servidor (`stats.js`).
 
-### Agente 2: Especialista em Interface Web Vanilla (HTML5, CSS3 e DOM)
-- **Papel:** Construção da interface responsiva e acessível utilizando exclusivamente HTML5 semântico, CSS3 moderno (sem sombras em fontes) e JavaScript puro (Vanilla JS), consumindo as rotas serverless via `fetch`.
-- **Skill Utilizada:** [`skills/vanilla-dom-ui/SKILL.md`](./skills/vanilla-dom-ui/SKILL.md)
-- **Entregas Realizadas:**
-  - Componentes visuais em `public/index.html`, `public/styles.css` e `public/app.js`.
-  - Inclusão do cabeçalho de perfil do Discord (`user_id`, nome e avatar) e rodapé oficial com a Chave Única `E26-2B-AD59-2491-4B87-8AE4`.
+### Agente 2: Interface Web Vanilla (HTML5, CSS3 e DOM)
+- **Papel:** grade mensal de hábitos, checkboxes e barras de progresso em CSS.
+- **Skill:** [`skills/vanilla-dom-ui/SKILL.md`](./skills/vanilla-dom-ui/SKILL.md)
+- **Entregas:** `public/index.html`, `public/styles.css` e `public/app.js` em JavaScript puro, com o DOM montado por `createElement` e `textContent`, sem frameworks, e rodapé com a chave única.
 
-### Agente 3: Agente de Teste, Auditoria de Segurança e Validação (Obrigatório)
-- **Papel:** Verificação independente de ponta a ponta: inspeção de contratos de API, tentativa de contorno das validações do servidor, auditoria da rubrica de 100 pontos e execução de testes funcionais.
-- **Skill Utilizada:** [`skills/teste-validacao/SKILL.md`](./skills/teste-validacao/SKILL.md)
-- **Entregas Realizadas:**
-  - Bateria de verificação de integridade dos endpoints e conformidade com a rubrica (`validar-local.mjs` e casos de teste documentados abaixo).
-  - Relatório de validação confirmando ausência de frameworks proibidos, presença da licença MIT e funcionamento no Cloudflare.
+### Agente 3: Teste e Validação
+- **Papel:** conferir o funcionamento de ponta a ponta e a conformidade com a rubrica.
+- **Skill:** [`skills/teste-validacao/SKILL.md`](./skills/teste-validacao/SKILL.md)
+- **Entregas:** os testes abaixo.
+
+## 3. Testes Realizados
+
+Roteiro manual, executado por mim no ambiente local e no site publicado:
+
+- [x] Login com Discord (ambiente local)
+- [x] Criar hábitos e marcar dias, com atualização das barras e dos indicadores
+- [x] Persistência após recarregar a página
+- [ ] Login e uso no site publicado em https://habit-tracker-eduardo.pages.dev
+- [ ] Desmarcar um dia do meio e conferir a queda do streak máximo
+- [ ] Logout
+- [ ] `node validar-local.mjs E26-2B-AD59-2491-4B87-8AE4`
+
+*(Marque `[x]` só no que você realmente testou e apague as linhas que não fizer.)*

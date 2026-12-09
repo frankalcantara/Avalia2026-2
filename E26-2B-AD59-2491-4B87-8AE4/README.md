@@ -4,7 +4,7 @@
 - **Estudante:** Eduardo Alves Teixeira
 - **Turma:** 2B
 - **Chave Única:** `E26-2B-AD59-2491-4B87-8AE4`
-- **URL_CLOUDFLARE:** `https://e26-2b-ad59-2491-4b87-8ae4.pages.dev` *(Atualize com a URL pública real do seu deploy na Cloudflare antes de abrir o Pull Request)*
+- **URL_CLOUDFLARE:** `https://habit-tracker-eduardo.pages.dev` *(Atualize com a URL pública real do seu deploy na Cloudflare antes de abrir o Pull Request)*
 
 ---
 
