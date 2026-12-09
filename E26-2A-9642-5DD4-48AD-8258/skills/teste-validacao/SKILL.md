@@ -25,7 +25,7 @@ Revisar de forma independente a cobertura do enunciado e os riscos de autentica�
 - Conferir `LICENSE` MIT, README com a chave e URL real, `AGENTS.md` e as skills vinculadas.
 - Confirmar que os agentes e suas entregas em `AGENTS.md` correspondem a trabalho que realmente ocorreu, incluindo um revisor/testador.
 - Confirmar que o projeto está dentro da subpasta cujo nome é exatamente a chave do estudante e que o diff de entrega não altera arquivos fora dela.
-- Registrar que a chave está na pasta do fork e conferir que README, rodapé e nome planejado da base D1 correspondem. Para esta execução, o fork foi clonado e `git status` mostrou somente a pasta E26 como não rastreada; nenhum arquivo da raiz foi alterado.
+- Registrar que a chave está na pasta do fork e conferir que README, rodapé e nome planejado da base D1 correspondem. Para esta execução, a pasta completa E26 foi publicada na branch `main` do fork público; nenhum arquivo fora dela foi alterado.
 - Verificar o formato de chave aceito pelo gerador e validador oficiais. O README descreve `E26-...`, mas os `KEY_REGEX` em `iniciar.mjs` e `validar-local.mjs` aceitam só `P26`/`T26`; registrar que a CLI rejeita `E26`, não contornar nem editar os arquivos da raiz e solicitar orientação oficial.
 
 ## 2. Autenticação, sessão e autorização
@@ -90,4 +90,4 @@ Organizar o resultado em:
 - Indicadores locais reportados como aprovados: MIT; README e footer com a chave; três agentes com agente de revisão; três skills; frontend Vanilla sem frameworks proibidos; presença de Pages Functions, D1 e Discord.
 - Essa chamada direta não equivale à CLI oficial: `validar-local.mjs` ainda rejeita a chave E26 no `KEY_REGEX`. Não registrar a CLI como aprovada.
 - Como `checkLiveUrl` estava desativado e não há URL publicada, o retorno tinha `cloudflareUrl` vazio e `cloudflareOnline: false`.
-- Não foram feitas verificações de D1, OAuth ou deploy. Registrar esses itens como pendentes.
+- A migração foi aplicada no Console D1 e houve retorno de sucesso. Não houve consulta independente das tabelas nem testes de endpoints; OAuth e deploy continuam pendentes.
