@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciador de Horas Complementares</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Página inicial">
+        <span class="brand-mark" aria-hidden="true">HC</span>
+        <span><strong>Horas Complementares</strong><small>Projeto #20</small></span>
+      </a>
+      <div id="profileArea" class="profile-area" hidden>
+        <img id="profileAvatar" class="profile-avatar" src="" alt="Avatar do estudante">
+        <div class="profile-text"><strong id="profileName"></strong><small id="profileId"></small></div>
+        <button id="logoutButton" class="btn-secondary" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginView" class="login-view" hidden>
+      <div class="login-card">
+        <span class="eyebrow">Área do estudante</span>
+        <h1>Organize suas horas complementares</h1>
+        <p>Entre com sua conta do Discord para consultar seu progresso e cadastrar atividades.</p>
+        <a class="btn-discord" href="/api/auth/discord"><span class="discord-icon" aria-hidden="true">D</span>Entrar com Discord</a>
+        <div id="loginStatus" class="status-message" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="welcome-row"><div><span class="eyebrow">Painel geral</span><h1>Meu progresso</h1></div></div>
+
+      <section class="summary-grid" aria-label="Resumo das horas">
+        <article class="summary-card summary-card-primary"><span>Horas concluídas</span><strong id="totalUsed">0</strong><small>de <span id="totalLimit">0</span> horas</small></article>
+        <article class="summary-card"><span>Horas restantes</span><strong id="totalRemaining">0</strong><small>para concluir a meta</small></article>
+        <article class="summary-card"><span>Atividades</span><strong id="activityCount">0</strong><small>atividades cadastradas</small></article>
+      </section>
+
+      <section class="card progress-card">
+        <div class="card-heading"><div><span class="eyebrow">Categorias</span><h2>Progresso por eixo</h2></div></div>
+        <div id="categoryProgress" class="category-progress"></div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="card form-card">
+          <div class="card-heading"><div><span class="eyebrow">Nova atividade</span><h2>Cadastrar atividade</h2></div></div>
+          <form id="activityForm">
+            <label for="title">Título da atividade</label>
+            <input id="title" name="title" type="text" maxlength="150" required placeholder="Ex.: Curso de desenvolvimento web">
+            <div class="form-grid">
+              <div><label for="category">Categoria</label><select id="category" name="category" required><option value="">Selecione</option><option value="ensino">Ensino</option><option value="pesquisa">Pesquisa</option><option value="extensao">Extensão</option></select></div>
+              <div><label for="hours">Carga horária</label><input id="hours" name="hours" type="number" min="0.5" step="0.5" required placeholder="20"></div>
+            </div>
+            <label for="certificateUrl">Link do certificado</label>
+            <input id="certificateUrl" name="certificateUrl" type="url" maxlength="2048" required placeholder="https://...">
+            <button id="submitButton" class="btn-primary" type="submit">Cadastrar atividade</button>
+          </form>
+          <div id="formStatus" class="status-message" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="card activities-card">
+          <div class="card-heading"><div><span class="eyebrow">Histórico</span><h2>Atividades cadastradas</h2></div></div>
+          <div id="activitiesList" class="activities-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="loadingView" class="loading-view" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><p>Carregando seus dados...</p></div>
+  </main>
+
+  <footer id="projectFooter">Chave Única de Auditoria: <code>E26-2A-B7E7-BC20-7E3A-8B41</code></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
