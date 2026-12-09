@@ -2,7 +2,7 @@
 
 Sistema de agendamento online para uma barbearia local. O site usa HTML, CSS e JavaScript puro; as rotas serverless validam as reservas e gravam os dados no Cloudflare D1.
 
-> **Chave oficial recebida:** `E26-2A-9642-5DD4-48AD-8258`. A pasta e o rodapé já usam essa chave. O código está no fork público, o banco D1 dedicado foi criado e a migração inicial foi aplicada; ainda faltam o vínculo ao Pages, o OAuth e a URL pública.
+> **Estado publicado:** chave oficial E26-2A-9642-5DD4-48AD-8258; o site já está no ar. Pages, banco D1 e login Discord foram configurados. Ainda falta resolver com o professor a incompatibilidade da CLI oficial com chaves E26.
 
 ## O que o sistema oferece
 
@@ -23,23 +23,21 @@ O PDF menciona Google no login do sistema, mas a rubrica do repositório oficial
 
 O README do repositório oficial descreve chaves `E26-...` para o exame, mas os scripts atuais `iniciar.mjs` e `validar-local.mjs` aceitam somente `P26-...` e `T26-...`. As regras também proíbem alterar arquivos fora da pasta da chave. Não inclua alterações na raiz do fork: peça ao professor os scripts atualizados ou instruções oficiais de validação para E26.
 
-## Configuração para publicar
+## Publicação e configuração
 
-1. A chave informada é `E26-2A-9642-5DD4-48AD-8258`. Use seu fork público do repositório oficial e mantenha o projeto na pasta com o nome exato da chave. Não use uma chave inventada.
-2. O banco D1 `db-e26-2a-9642-5dd4-48ad-8258` já foi criado na Cloudflare e seu ID real já está em `wrangler.jsonc`.
-3. A migração `migrations/0001_initial.sql` já foi aplicada ao banco pelo Console D1. Ao configurar o Pages, confirme o binding `DB`.
+- **Fork:** [gtocumantel/Avalia2026-2](https://github.com/gtocumantel/Avalia2026-2)
+- **Site:** [https://avalia2026-2-6ni.pages.dev](https://avalia2026-2-6ni.pages.dev)
+- **Cloudflare Pages:** projeto avalia2026-2, branch main, raiz E26-2A-9642-5DD4-48AD-8258, saída public; o deploy e o redeploy concluíram com sucesso.
+- **Banco D1:** db-e26-2a-9642-5dd4-48ad-8258; migração inicial aplicada e binding DB conectado ao Pages.
+- **Login Discord:** aplicação OAuth Casa do Corte - Agendamentos; redirect cadastrado como https://avalia2026-2-6ni.pages.dev/api/auth/discord/callback.
+- **Segredos:** DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET e SESSION_SECRET foram salvos como valores criptografados no ambiente de produção. Os valores não ficam no repositório.
+- **URL_CLOUDFLARE:** https://avalia2026-2-6ni.pages.dev
 
+## Pendências de entrega acadêmica
 
-
-4. No Cloudflare Pages, use a pasta da chave como diretório raiz, deixe o comando de build vazio e informe `public` como diretório de saída. Configure o binding D1 com o nome `DB`.
-5. Configure estes valores nas variáveis de ambiente do Pages. Não coloque segredos no código ou no Git:
-   - `SESSION_SECRET` — segredo aleatório com pelo menos 32 caracteres.
-   - `DISCORD_CLIENT_ID` e `DISCORD_CLIENT_SECRET`.
-6. No Discord Developer Portal, cadastre como redirect URI o endereço do site publicado com o caminho `/api/auth/discord/callback`.
-7. Depois do deploy, atualize estes campos com os valores reais:
-   - **Chave única:** `E26-2A-9642-5DD4-48AD-8258`
-   - **URL_CLOUDFLARE:** pendente até o primeiro deploy.
-8. Na raiz do fork, siga as instruções atualizadas do professor para validar e enviar a pasta da chave.
+- O README oficial descreve chaves E26, mas iniciar.mjs e validar-local.mjs aceitam apenas P26 e T26. A CLI oficial rejeita esta chave. Não afirmar que ela passou; solicitar ao professor a versão atualizada ou as instruções corretas.
+- O login e as reservas não foram percorridos ponta a ponta depois da configuração.
+- O PR para o repositório oficial ainda não foi aberto, pois a validação da chave E26 precisa de orientação do professor.
 
 ## Rotas principais
 

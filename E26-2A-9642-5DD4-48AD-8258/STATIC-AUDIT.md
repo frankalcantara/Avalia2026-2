@@ -1,33 +1,32 @@
-# Auditoria do rascunho — revisão estática e estrutural local
+# Revisão técnica do sistema
 
 ## Escopo
 
-Revisei interface, Pages Functions, sessão, OAuth, SQL, migração, Wrangler e documentação. Também foi executada a função exportada `inspecionarSubpasta()` do validador oficial sobre a pasta da chave com `checkLiveUrl: false`.
+A revisão cobriu a interface, Pages Functions, sessão, OAuth, SQL, migração, Wrangler e documentação. A função estrutural exportada do validador oficial foi executada antes da publicação com checkLiveUrl: false; isso não equivale a executar a CLI completa nem testa o sistema em produção.
 
-## Resultado da inspeção estrutural
+## Publicação e configuração
 
-Os indicadores locais retornaram aprovados para MIT, README/chave, rodapé/chave, três agentes (incluindo revisor), três skills, frontend Vanilla sem frameworks proibidos e presença de Functions/D1/Discord.
+- O fork público contém a pasta E26-2A-9642-5DD4-48AD-8258 na branch main.
+- O site está publicado em [https://avalia2026-2-6ni.pages.dev](https://avalia2026-2-6ni.pages.dev).
+- O Pages usou a raiz da chave, saída public e não precisou de comando de build. O Cloudflare informou sucesso ao compilar as Functions e publicar o site.
+- O banco db-e26-2a-9642-5dd4-48ad-8258 tem o database_id real em wrangler.jsonc; a migração inicial retornou sucesso no Console D1 e o binding DB aparece nas configurações do Pages.
+- O login Discord está configurado com o redirect https://avalia2026-2-6ni.pages.dev/api/auth/discord/callback.
+- DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET e SESSION_SECRET estão salvos como segredos criptografados no ambiente de produção; nenhum valor secreto está no código.
 
-Isso **não significa que a CLI oficial passou**: o `KEY_REGEX` da CLI aceita apenas `P26`/`T26` e rejeita `E26`. A função exportada foi chamada diretamente e não contorna essa incompatibilidade para fins de entrega. Como a chamada usou `checkLiveUrl: false`, o retorno trouxe `cloudflareUrl` vazio e `cloudflareOnline` falso. Não foram feitas verificações de D1, OAuth ou deploy.
+## Pendência da CLI oficial
 
-## Bloqueios atuais
+O material oficial anuncia chaves E26, mas iniciar.mjs e validar-local.mjs aceitam apenas P26 e T26. A CLI rejeita a chave E26. Não alterar os arquivos da raiz nem declarar aprovação: pedir ao professor os scripts atualizados ou as instruções oficiais para esta chave.
 
-1. **Incompatibilidade da CLI para E26.** O README oficial anuncia chaves `E26-...`, mas `iniciar.mjs` e `validar-local.mjs` têm `KEY_REGEX` limitado a `P26`/`T26`. Não alterar a raiz do repositório por causa da regra de isolamento; pedir versões/instruções atualizadas ao professor.
-2. **Fork público com projeto enviado.** A pasta E26 está publicada na branch `main` do fork; a conferência visual confirmou a estrutura e não há alterações fora dela.
-3. **Cloudflare parcialmente configurada.** O D1 dedicado foi criado, o ID real está em `wrangler.jsonc` e a migração inicial foi aplicada com retorno de sucesso no Console D1; faltam binding, secrets Discord, callback e URL pública. A ausência de URL explica `cloudflareUrl` vazio e `cloudflareOnline: false` no relatório com verificação live desativada.
-4. **Sem validação remota.** A migração foi aplicada no Console D1, mas não houve consulta independente das tabelas ou execução da aplicação; OAuth e deploy não foram verificados. A inserção de conflito só foi inspecionada no código.
+## Observações de código
 
-## Achados de código
+- O frontend usa HTML, CSS e JavaScript puros, sem frameworks proibidos.
+- Catálogo, disponibilidade, agenda e cancelamento usam as rotas serverless e D1.
+- O backend confere serviço ativo, datas, expediente, duração, sessão e conflitos antes de confirmar uma reserva.
+- A inserção condicional impede horários sobrepostos na consulta de gravação; o comportamento sob concorrência ainda não foi verificado em uso real.
+- Histórico e cancelamento filtram pelo usuário autenticado; o cancelamento aceita apenas reservas futuras confirmadas.
+- As consultas usam prepare/bind; o cookie de sessão é HttpOnly, Secure e SameSite=Lax; o OAuth usa state assinado e PKCE S256.
+- O site usa Discord porque a rubrica oficial pede esse provedor. O PDF menciona Google; a divergência está registrada no README.
 
-- Frontend usa HTML, CSS e JavaScript puro, sem framework ou `innerHTML` observado.
-- Catálogo, disponibilidade, agenda, histórico e cancelamento estão conectados a rotas serverless e D1.
-- O backend valida usuário, serviço ativo, datas, terça a sábado, horário de expediente e sobreposição entre intervalos.
-- A inserção da reserva usa uma instrução SQL condicional `INSERT ... SELECT ... WHERE NOT EXISTS`; o comportamento sob concorrência precisa de verificação no D1 real.
-- Histórico e cancelamento filtram pelo proprietário autenticado; cancelamento só aceita reserva futura confirmada.
-- As consultas usam `prepare`/`bind`; sessão HMAC usa cookie `HttpOnly`, `Secure`, `SameSite=Lax`; fluxo Discord usa state assinado e PKCE.
-- A documentação e skills estão presentes. O login do site é Discord-only, seguindo a escolha do usuário e a rubrica oficial; o PDF menciona Google para o site, divergência registrada no README. Google permanece necessário no portal do exame.
-- Há um ponto menor de acessibilidade: `aria-label` em alguns `div` genéricos pode não nomear o grupo conforme esperado; seus links filhos têm nomes próprios.
+## Limites desta revisão
 
-## Estado
-
-O verificador estrutural local reportou os indicadores listados acima, mas isso não é aprovação da CLI oficial nem confirma operação remota. O projeto segue incompleto até resolver a incompatibilidade E26, enviar a pasta no fork e configurar D1/OAuth/Cloudflare.
+A página pública abriu e o Cloudflare confirmou o deploy, mas o fluxo de login, as chamadas autenticadas, gravação de reservas e conflito entre reservas não foram percorridos ponta a ponta. O PR para o repositório oficial ainda não foi aberto enquanto falta orientação sobre a CLI para E26.
