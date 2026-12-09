@@ -7,7 +7,7 @@
     {
       "binding": "DB",
       "database_name": "db-e26-2a-9642-5dd4-48ad-8258",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "2c84ed2a-eda4-42b6-8a31-3771d8553081",
       "migrations_dir": "migrations"
     }
   ],
