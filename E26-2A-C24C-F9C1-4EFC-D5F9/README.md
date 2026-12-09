@@ -2,7 +2,7 @@
 
 - Estudante: Victor Petrosky · turma 2A · RA 2026108079
 - Chave: `E26-2A-C24C-F9C1-4EFC-D5F9`
-- URL_CLOUDFLARE: **pendente de publicação**. Substitua este texto pela URL real antes da entrega.
+- URL_CLOUDFLARE: https://mural-reconhecimento-victor.pages.dev
 
 Mural público de agradecimentos entre colegas. Depois do login via Discord, é possível escolher alguém que já entrou no mural, selecionar um selo e enviar uma mensagem. Os cartões podem ser filtrados por perfil e por recebidos ou enviados. A regra que impede o envio para si próprio é aplicada no servidor e também no banco.
 
