@@ -13,9 +13,9 @@ Isso **não significa que a CLI oficial passou**: o `KEY_REGEX` da CLI aceita ap
 ## Bloqueios atuais
 
 1. **Incompatibilidade da CLI para E26.** O README oficial anuncia chaves `E26-...`, mas `iniciar.mjs` e `validar-local.mjs` têm `KEY_REGEX` limitado a `P26`/`T26`. Não alterar a raiz do repositório por causa da regra de isolamento; pedir versões/instruções atualizadas ao professor.
-2. **Fork clonado, pasta ainda não enviada.** O fork foi clonado localmente; `git status` mostrou apenas a pasta `E26-.../` como não rastreada e nenhum arquivo da raiz alterado. Ainda não houve commit/push.
-3. **Cloudflare não configurada.** O `database_id` continua zerado; faltam D1 real, binding, secrets Discord, callback e URL pública. A ausência de URL explica `cloudflareUrl` vazio e `cloudflareOnline: false` no relatório com verificação live desativada.
-4. **Sem validação remota.** Nenhuma verificação de D1, OAuth ou deploy foi feita; a inserção de conflito só foi inspecionada no código.
+2. **Fork público com projeto enviado.** A pasta E26 está publicada na branch `main` do fork; a conferência visual confirmou a estrutura e não há alterações fora dela.
+3. **Cloudflare parcialmente configurada.** O D1 dedicado foi criado, o ID real está em `wrangler.jsonc` e a migração inicial foi aplicada com retorno de sucesso no Console D1; faltam binding, secrets Discord, callback e URL pública. A ausência de URL explica `cloudflareUrl` vazio e `cloudflareOnline: false` no relatório com verificação live desativada.
+4. **Sem validação remota.** A migração foi aplicada no Console D1, mas não houve consulta independente das tabelas ou execução da aplicação; OAuth e deploy não foram verificados. A inserção de conflito só foi inspecionada no código.
 
 ## Achados de código
 

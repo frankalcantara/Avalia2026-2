@@ -22,12 +22,12 @@ Skill: [`skills/vanilla-dom-ui/SKILL.md`](./skills/vanilla-dom-ui/SKILL.md)
 
 Fez revisão independente estática da rubrica, interface, Functions, sessão, SQL e configuração. Registrou achados e bloqueios em `REVIEW-CHECKLIST.md` e `STATIC-AUDIT.md`. Executou a função exportada `inspecionarSubpasta()` do validador oficial contra a pasta da chave com `checkLiveUrl: false`. Os indicadores estruturais locais para MIT, README/chave, rodapé/chave, três agentes com revisor, três skills, frontend Vanilla sem frameworks proibidos e Functions/D1/Discord retornaram como aprovados.
 
-Essa chamada da função não significa que a CLI oficial passou. O `KEY_REGEX` da CLI ainda aceita `P26`/`T26` e rejeita `E26`. Como a checagem usou `checkLiveUrl: false`, `cloudflareUrl` ficou vazio e `cloudflareOnline` falso; não há URL de produção configurada. Não foram feitas verificações de D1, OAuth ou deploy.
+Essa chamada da função não significa que a CLI oficial passou. O `KEY_REGEX` da CLI ainda aceita `P26`/`T26` e rejeita `E26`. Como a checagem usou `checkLiveUrl: false`, `cloudflareUrl` ficou vazio e `cloudflareOnline` falso; não há URL de produção configurada. Depois da revisão independente, a migração foi executada no Console D1 e a Cloudflare retornou sucesso. Ainda não foram exercitados endpoints ou conferidos dados por consulta; OAuth e deploy permanecem sem verificação.
 
 Skill: [`skills/teste-validacao/SKILL.md`](./skills/teste-validacao/SKILL.md)
 
 ## Estado e limites atuais
 
-O fork foi clonado localmente. `git status` mostrou somente a pasta `E26-.../` como não rastreada; não há alterações nos arquivos da raiz. A inspeção estrutural local passou nos itens indicados acima, mas não cobre funcionamento remoto.
+O projeto foi enviado à branch `main` do fork público em commits pela interface do GitHub. A pasta da chave foi conferida no repositório; não há alterações em arquivos fora dela. A inspeção estrutural local não cobre funcionamento remoto.
 
-O ID do D1 permanece como placeholder; faltam banco/binding real, secrets Discord, callback de produção e URL Cloudflare. O README oficial indica chaves `E26-...`, mas `iniciar.mjs` e `validar-local.mjs` ainda rejeitam esse formato. Não alterar scripts da raiz por causa da regra de isolamento; obter orientação ou versões oficiais atualizadas antes de usar a CLI.
+O banco D1 exclusivo foi criado e seu ID real foi preenchido em `wrangler.jsonc`. A migração inicial já foi aplicada no Console D1. Ainda faltam vincular o banco ao Pages, configurar os secrets do Discord e o callback de produção, e publicar a URL Cloudflare. O README oficial indica chaves `E26-...`, mas `iniciar.mjs` e `validar-local.mjs` ainda rejeitam esse formato. Não alterar scripts da raiz por causa da regra de isolamento; obter orientação ou versões oficiais atualizadas antes de usar a CLI.

@@ -2,7 +2,7 @@
 
 Sistema de agendamento online para uma barbearia local. O site usa HTML, CSS e JavaScript puro; as rotas serverless validam as reservas e gravam os dados no Cloudflare D1.
 
-> **Chave oficial recebida:** `E26-2A-9642-5DD4-48AD-8258`. A pasta e o rodapé já usam essa chave. A entrega ainda precisa do fork, D1, configuração OAuth e URL pública do deploy.
+> **Chave oficial recebida:** `E26-2A-9642-5DD4-48AD-8258`. A pasta e o rodapé já usam essa chave. O código está no fork público, o banco D1 dedicado foi criado e a migração inicial foi aplicada; ainda faltam o vínculo ao Pages, o OAuth e a URL pública.
 
 ## O que o sistema oferece
 
@@ -26,10 +26,10 @@ O README do repositório oficial descreve chaves `E26-...` para o exame, mas os 
 ## Configuração para publicar
 
 1. A chave informada é `E26-2A-9642-5DD4-48AD-8258`. Use seu fork público do repositório oficial e mantenha o projeto na pasta com o nome exato da chave. Não use uma chave inventada.
-2. Crie um banco D1 chamado `db-e26-2a-9642-5dd4-48ad-8258`. Substitua o `database_id` zerado em `wrangler.jsonc` pelo ID real da Cloudflare.
-3. Aplique a migração a partir da pasta do projeto:
+2. O banco D1 `db-e26-2a-9642-5dd4-48ad-8258` já foi criado na Cloudflare e seu ID real já está em `wrangler.jsonc`.
+3. A migração `migrations/0001_initial.sql` já foi aplicada ao banco pelo Console D1. Ao configurar o Pages, confirme o binding `DB`.
 
-   `npx.cmd wrangler d1 migrations apply DB --remote`
+
 
 4. No Cloudflare Pages, use a pasta da chave como diretório raiz, deixe o comando de build vazio e informe `public` como diretório de saída. Configure o binding D1 com o nome `DB`.
 5. Configure estes valores nas variáveis de ambiente do Pages. Não coloque segredos no código ou no Git:

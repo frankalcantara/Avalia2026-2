@@ -5,9 +5,9 @@ Este checklist combina inspeção estática com a inspeção estrutural local ex
 ## Chave, fork e isolamento
 
 - [x] A chave oficial foi recebida e consta na pasta de saída, README, rodapé e nome planejado da base D1.
-- [x] O fork foi clonado localmente. `git status` mostra somente a pasta `E26-.../` como não rastreada; nenhum arquivo da raiz foi alterado.
+- [x] O fork está público e a pasta completa da chave aparece na branch `main`; nenhum arquivo fora dela foi alterado.
 - [ ] Resolver incompatibilidade oficial: o README do repositório descreve `E26-...`, mas `KEY_REGEX` em `iniciar.mjs` e `validar-local.mjs` aceita só `P26`/`T26`. A CLI oficial rejeita `E26`; não afirmar que passou e não editar os scripts da raiz. Pedir instruções/arquivos atualizados ao professor.
-- [ ] Fazer commit/push somente da pasta da chave depois da orientação sobre a CLI. Ainda não houve envio.
+- [x] A pasta da chave foi commitada em `main` do fork público. O PR ainda não foi aberto porque faltam deploy e orientação sobre a CLI E26.
 
 ## Estrutura local
 
@@ -28,11 +28,13 @@ Este checklist combina inspeção estática com a inspeção estrutural local ex
 
 ## Cloudflare e validação remota pendentes
 
-- [ ] Criar o banco D1 real e substituir o `database_id` zerado; aplicar migração e conferir binding `DB`.
+- [x] O banco D1 exclusivo foi criado e o `database_id` real foi colocado em `wrangler.jsonc`.
+- [x] Aplicar `migrations/0001_initial.sql` no Console D1; o painel retornou sucesso.
+- [ ] Configurar e conferir o binding `DB` no Pages.
 - [ ] Configurar `SESSION_SECRET`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` e Redirect URI real.
 - [ ] Publicar na Cloudflare e preencher `URL_CLOUDFLARE`.
 - [ ] Não há `cloudflareUrl` no README nem deployment: no retorno de `inspecionarSubpasta(checkLiveUrl: false)`, `cloudflareUrl` veio vazio e `cloudflareOnline` falso.
-- [ ] Verificar login Discord, D1, reservas, conflitos simultâneos, histórico e cancelamento em ambiente remoto. Nenhuma verificação de D1/OAuth/deploy foi feita.
+- [ ] Verificar login Discord, D1, reservas, conflitos simultâneos, histórico e cancelamento em ambiente remoto. A migração foi enviada pelo Console D1 e houve retorno de sucesso; não foram feitas consultas independentes às tabelas nem verificações de OAuth/deploy.
 
 ## Estado atual
 
