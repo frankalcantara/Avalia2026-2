@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <meta name="description" content="Um espaço para reconhecer o trabalho de quem faz a diferença na equipe.">
+  <title>Mural de reconhecimento</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Mural, início"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.2 1 6-5.2-2.8L6.8 20l1-6L3.5 9.8 9.4 9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span>mural<span class="brand-dot">.</span></span></a>
+    <div class="header-right"><span class="header-label">Reconhecimento em equipe</span><div id="account"><a class="button button-dark button-small" href="/api/auth/discord">Entrar com Discord</a></div></div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="intro-note"><span class="status-dot"></span> Um espaço para valorizar pessoas</p><h1 id="page-title">Quem fez a diferença<br><span>no seu dia?</span></h1><p class="intro-copy">Grandes projetos são feitos de pequenas ajudas. Reconheça quem caminhou com você.</p><a class="button button-dark" href="#escrever">Escrever um reconhecimento <span aria-hidden="true">↗</span></a></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-card art-card-one"><span class="art-star">✳</span><span>Boas ideias<br>merecem ser vistas.</span></div><div class="art-card art-card-two"><span class="art-lines"></span><strong>Um obrigado<br>vai longe.</strong><span class="art-spark">✦</span></div></div>
+    </section>
+    <section class="content-grid">
+      <div class="feed-section">
+        <div class="section-heading"><div><h2>Mural da equipe</h2><p>Reconhecimentos compartilhados por aqui.</p></div><span id="feed-count" class="count" aria-label="Quantidade de reconhecimentos"></span></div>
+        <form id="filter-form" class="filter-bar">
+          <label for="filter-profile">Filtrar por perfil</label><select id="filter-profile" name="user_id"><option value="">Todas as pessoas</option></select>
+          <label class="sr-only" for="filter-direction">Tipo de reconhecimento</label><select id="filter-direction" name="direction"><option value="received">Recebidos</option><option value="sent">Enviados</option></select><button class="button button-outline button-small" type="submit">Aplicar</button><button id="filter-clear" class="link-button" type="button">Limpar</button>
+        </form>
+        <div id="feed-status" class="feedback" role="status" aria-live="polite">Carregando o mural...</div>
+        <div id="feed" class="feed-grid" aria-live="polite"></div>
+      </div>
+      <aside id="escrever" class="compose" aria-labelledby="compose-title">
+        <div class="compose-head"><h2 id="compose-title">Reconheça alguém</h2><p>Um gesto simples pode fazer o dia de alguém melhor.</p></div>
+        <div id="login-prompt" class="login-prompt"><p>Entre com sua conta do Discord para enviar uma mensagem.</p><a class="button button-discord" href="/api/auth/discord">Entrar com Discord <span aria-hidden="true">↗</span></a></div>
+        <form id="kudos-form" hidden>
+          <label for="recipient">Para quem?</label><select id="recipient" name="recipient_id" required><option value="">Escolha uma pessoa</option></select><p class="field-hint">A pessoa precisa ter entrado no mural pelo menos uma vez.</p>
+          <label for="badge">Escolha um selo</label><select id="badge" name="badge" required><option value="">Selecione um selo</option><option>Bug resolvido</option><option>Ótima explicação</option><option>Ajuda no projeto</option><option>Trabalho em equipe</option></select>
+          <label for="message">Sua mensagem</label><textarea id="message" name="message" maxlength="280" rows="4" placeholder="Conte por que essa pessoa merece o reconhecimento..." required></textarea><div class="field-bottom"><span>Seja gentil e específico.</span><span id="character-count">0/280</span></div>
+          <button id="submit-kudos" class="button button-dark button-full" type="submit">Publicar reconhecimento <span aria-hidden="true">↗</span></button><p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </section>
+  </main>
+  <footer class="footer"><div><span class="footer-brand">mural<span>.</span></span><p>Gentileza também faz parte do trabalho em equipe.</p></div><p class="footer-key">Projeto #29 · Chave: E26-2A-C24C-F9C1-4EFC-D5F9</p></footer>
+</body>
+</html>
+
+
