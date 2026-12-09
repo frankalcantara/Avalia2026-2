@@ -24,7 +24,7 @@ description: Implement and review Cloudflare Pages Functions with D1, Discord OA
 
 ## Deployment configuration still required
 
-- Replace the local placeholder D1 `database_id` after creating the real database and apply `migrations/0001_initial.sql`.
+- Keep the dedicated Cloudflare D1 ID in `wrangler.jsonc` and apply `migrations/0001_initial.sql` to that database.
 - Set `SESSION_SECRET` to at least 32 random characters, provide `DISCORD_CLIENT_ID` as an environment variable, and keep `DISCORD_CLIENT_SECRET` in Cloudflare's secret store.
 - Register the exact `/api/auth/discord/callback` URL under the deployed site's origin in the Discord Developer Portal.
 - Discord application configuration, D1 bindings, migrations, and the public deployment must be completed and checked in the target Cloudflare account before the service is live.
