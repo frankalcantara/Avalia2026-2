@@ -12,7 +12,7 @@ description: Practical rules used to build the Casa do Corte booking interface w
 3. Keep the page copy in natural Brazilian Portuguese and show prices in BRL and durations in familiar units.
 4. Read service, availability, session, and booking data from the server. Do not present a booking as confirmed until the server accepts it.
 5. Build user supplied or server returned text with `textContent` and native DOM methods; do not interpolate it into `innerHTML`.
-6. Keep the unique assignment key as an explicit placeholder until the student's real key is provided. Never invent a key.
+6. Use only the unique key supplied by the student in the footer and README; never invent or alter a key.
 7. Keep motion restrained and respect `prefers-reduced-motion`. Use visible focus states for interactive elements.
 
 ## Interface API contract
