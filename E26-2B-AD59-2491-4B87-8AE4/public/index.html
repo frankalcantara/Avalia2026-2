@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto #10 — E26-2B-AD59-2491-4B87-8AE4</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>Projeto #10: Rastreador de Hábitos (Habit Tracker)</strong>
+      <div id="user-area"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="login-box" hidden>
+      <h1>Rastreador de Hábitos</h1>
+      <p>Entre com o Discord para cadastrar hábitos e acompanhar seus dias do mês.</p>
+      <p id="auth-msg" class="error"></p>
+      <a class="btn-primary" href="/api/auth/discord">Entrar com Discord</a>
+    </section>
+
+    <section id="app" hidden>
+      <div class="card">
+        <h1>Meus hábitos — <span id="month-title"></span></h1>
+        <form id="habit-form" class="form-row">
+          <input class="input-text" id="habit-name" type="text" maxlength="60"
+                 placeholder="Novo hábito (ex: Ler 20 minutos)" required>
+          <button class="btn-primary" type="submit">Adicionar</button>
+        </form>
+        <p id="msg" class="error"></p>
+      </div>
+
+      <div class="card">
+        <p id="empty-msg">Nenhum hábito ainda. Cadastre o primeiro acima.</p>
+        <div class="table-wrap"><table id="grid"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="projectFooter">
+    Chave Única de Auditoria: <code>E26-2B-AD59-2491-4B87-8AE4</code> · Turma 2B · Licenciado sob MIT
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
