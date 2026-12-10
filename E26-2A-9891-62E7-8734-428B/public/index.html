@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcador: favoritos para estudar</title>
+  <meta name="description" content="Salve links de pesquisa com resumo, organize em coleções e acompanhe o que falta ler.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Marcador</a>
+    <nav class="tabs" id="tabs" aria-label="Seções" hidden>
+      <button type="button" class="tab" data-tab="library">Meus links</button>
+      <button type="button" class="tab" data-tab="public">Trilhas da turma</button>
+    </nav>
+    <div class="user" id="user" hidden>
+      <img id="user-avatar" alt="" width="32" height="32">
+      <span id="user-name"></span>
+      <button type="button" class="btn quiet" id="logout">Sair</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p id="banner" class="banner" role="alert" hidden></p>
+
+    <section id="hero" class="hero" hidden>
+      <h1>Tire as abas do navegador. Guarde o que importa.</h1>
+      <p>Salve os links das suas pesquisas com um resumo seu, separe por coleção e acompanhe o que falta ler. Quando uma coleção ficar boa, compartilhe com a turma.</p>
+      <a class="btn primary large" id="login" href="/api/auth/login">Entrar com Discord</a>
+    </section>
+
+    <section id="view-library" class="library" hidden>
+      <aside class="sidebar" aria-label="Coleções">
+        <div class="sidebar-head">
+          <h2>Coleções</h2>
+          <button type="button" class="btn small" id="new-collection">Nova coleção</button>
+        </div>
+        <ul class="collections" id="collections"></ul>
+      </aside>
+
+      <div class="content">
+        <div class="toolbar">
+          <div class="seg" id="status-filter" role="group" aria-label="Filtrar por status">
+            <button type="button" data-status="" aria-pressed="true">Todos</button>
+            <button type="button" data-status="Para Ler" aria-pressed="false">Para Ler</button>
+            <button type="button" data-status="Lendo" aria-pressed="false">Lendo</button>
+            <button type="button" data-status="Concluído" aria-pressed="false">Concluído</button>
+          </div>
+          <label class="search">
+            <span class="sr-only">Buscar nos links</span>
+            <input type="search" id="search" placeholder="Buscar por título, resumo ou site">
+          </label>
+          <button type="button" class="btn primary" id="new-link">Novo link</button>
+        </div>
+        <p class="result-note" id="result-note" aria-live="polite"></p>
+        <ul class="links" id="links"></ul>
+      </div>
+    </section>
+
+    <section id="view-public" class="public" hidden>
+      <div id="public-list">
+        <h2>Trilhas da turma</h2>
+        <p class="lead">Coleções que colegas tornaram públicas. Abra uma para seguir a trilha de estudo.</p>
+        <ul class="trail-grid" id="public-grid"></ul>
+      </div>
+      <div id="public-detail" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="link-dialog" aria-labelledby="link-dialog-title">
+    <form id="link-form" novalidate>
+      <h2 id="link-dialog-title">Novo link</h2>
+      <input type="hidden" id="link-id">
+      <label for="link-url">Endereço do link</label>
+      <input type="url" id="link-url" placeholder="https://" required maxlength="2048">
+      <label for="link-title">Título</label>
+      <input type="text" id="link-title" required maxlength="150">
+      <label for="link-summary">Resumo pessoal</label>
+      <textarea id="link-summary" rows="4" maxlength="1000" placeholder="O que esse material explica e por que ele importa para você"></textarea>
+      <div class="two">
+        <div>
+          <label for="link-collection">Coleção</label>
+          <select id="link-collection"></select>
+        </div>
+        <div>
+          <label for="link-status">Status de leitura</label>
+          <select id="link-status">
+            <option value="Para Ler">Para Ler</option>
+            <option value="Lendo">Lendo</option>
+            <option value="Concluído">Concluído</option>
+          </select>
+        </div>
+      </div>
+      <p class="form-error" id="link-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="link-cancel">Cancelar</button>
+        <button type="submit" class="btn primary" id="link-save">Salvar link</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="collection-dialog" aria-labelledby="collection-dialog-title">
+    <form id="collection-form" novalidate>
+      <h2 id="collection-dialog-title">Nova coleção</h2>
+      <input type="hidden" id="collection-id">
+      <label for="collection-name">Nome da coleção</label>
+      <input type="text" id="collection-name" required maxlength="60" placeholder="Melhores artigos sobre Compiladores">
+      <label class="check" for="collection-public">
+        <input type="checkbox" id="collection-public">
+        <span>Tornar pública para a turma</span>
+      </label>
+      <p class="hint">Coleções públicas aparecem em Trilhas da turma, só com título, resumo e endereço dos links.</p>
+      <p class="form-error" id="collection-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" id="collection-delete" hidden>Excluir coleção</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="collection-cancel">Cancelar</button>
+        <button type="submit" class="btn primary" id="collection-save">Salvar coleção</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <p>Projeto #42, turma 2A. Chave única: <code>E26-2A-9891-62E7-8734-428B</code></p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
