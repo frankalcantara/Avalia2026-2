@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // `name` define o nome do projeto no Cloudflare Pages. Mantenha igual ao
+  // subdomínio documentado no README para que o deploy gere exatamente
+  // https://e26-2a-cc4a-8f84-61db-8f8b.pages.dev
+  "name": "e26-2a-cc4a-8f84-61db-8f8b",
+  "compatibility_date": "2026-03-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db-e26-2a-cc4a-8f84-61db-8f8b",
+      // Substitua pelo id real devolvido por:
+      //   npx wrangler d1 create db-e26-2a-cc4a-8f84-61db-8f8b
+      "database_id": "ee8816ec-a622-4f98-a4c8-3acfe8b5def8"
+    }
+  ]
+}

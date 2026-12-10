@@ -1,0 +1,11 @@
+{
+  "name": "e26-2a-cc4a-8f84-61db-8f8b",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Batalha Naval Tático — Cloudflare Pages Functions + D1 + Discord OAuth2 (Projeto #3, Exame 2026)",
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node --check public/app.js"
+  }
+}
