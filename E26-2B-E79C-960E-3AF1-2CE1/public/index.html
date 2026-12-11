@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Construtor de Portfolio e Curriculo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Construtor de Curriculo</h1>
+    <div id="conta">
+      <a id="btnLogin" class="botao" href="/api/auth/discord">Entrar com Discord</a>
+      <span id="usuario" hidden>
+        <img id="avatar" alt="" width="28" height="28">
+        <span id="nomeUsuario"></span>
+        <button id="btnSair" type="button" class="botao secundario">Sair</button>
+      </span>
+    </div>
+  </header>
+
+  <p id="aviso" role="status"></p>
+
+  <main id="layout">
+    <section id="editor" aria-label="Editor" hidden>
+      <form id="form" autocomplete="off">
+        <fieldset>
+          <legend>Dados pessoais</legend>
+          <label>Nome completo <input name="nome_completo" maxlength="120"></label>
+          <label>Titulo profissional <input name="titulo" maxlength="120"></label>
+          <label>E-mail <input name="email" type="email" maxlength="120"></label>
+          <label>Localizacao <input name="localizacao" maxlength="120"></label>
+          <label>Resumo <textarea name="resumo" rows="4" maxlength="1500"></textarea></label>
+          <label>Tema
+            <select name="tema" id="tema">
+              <option value="classico">Classico</option>
+              <option value="moderno">Moderno (2 colunas)</option>
+              <option value="minimalista">Minimalista</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Experiencias</legend>
+          <div class="lista" id="lista-experiencias"></div>
+          <button type="button" class="botao secundario" data-add="experiencias">+ Experiencia</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Formacao</legend>
+          <div class="lista" id="lista-formacoes"></div>
+          <button type="button" class="botao secundario" data-add="formacoes">+ Formacao</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Projetos</legend>
+          <div class="lista" id="lista-projetos"></div>
+          <button type="button" class="botao secundario" data-add="projetos">+ Projeto</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Habilidades</legend>
+          <div class="lista" id="lista-habilidades"></div>
+          <button type="button" class="botao secundario" data-add="habilidades">+ Habilidade</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Links</legend>
+          <div class="lista" id="lista-links"></div>
+          <button type="button" class="botao secundario" data-add="links">+ Link</button>
+        </fieldset>
+
+        <div class="acoes">
+          <button type="submit" class="botao">Salvar</button>
+          <button type="button" id="btnImprimir" class="botao secundario">Exportar PDF</button>
+          <a id="linkPublico" href="/" hidden>Ver link publico</a>
+        </div>
+      </form>
+    </section>
+
+    <section id="previewBox" aria-label="Pre-visualizacao">
+      <article id="preview" class="tema-classico"></article>
+    </section>
+  </main>
+
+  <footer id="projectFooter">Chave Unica de Auditoria: <code>E26-2B-E79C-960E-3AF1-2CE1</code> * Turma 2B * Licenciado sob MIT</footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
