@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mural-reconhecimento-victor",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./public",
+  "vars": {
+    "DISCORD_CLIENT_ID": "1580067395769335871",
+    "DISCORD_REDIRECT_URI": "https://mural-reconhecimento-victor.pages.dev/api/auth/discord/callback"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mural-reconhecimento-victor",
+      "database_id": "607e5c77-916a-439f-b17c-42fb9c1178dc",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
