@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f0e9">
+    <meta name="description" content="Escolha o serviço, veja os horários livres e marque seu atendimento na Casa do Corte.">
+    <title>Casa do Corte | Agende seu horário</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Casa do Corte, início">
+        <span class="brand-mark" aria-hidden="true">CC</span>
+        <span class="brand-name">casa do corte</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#reservar">Agendar</a>
+        <a href="#minha-agenda">Minha agenda</a>
+      </nav>
+      <div class="header-auth" role="group" aria-label="Entrar na conta">
+        <a class="button button-small button-dark" href="/api/auth/discord">Discord</a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero page-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Atendimento com hora marcada</p>
+          <h1 id="hero-title">Um bom corte<br>muda o <em>dia.</em></h1>
+          <p class="hero-description">Escolha o serviço e reserve seu horário sem precisar ligar. A gente cuida do resto.</p>
+          <div class="hero-actions">
+            <a class="button button-accent" href="#servicos">Ver serviços <span aria-hidden="true">↗</span></a>
+            <p class="hero-hours">Ter a sáb <span>·</span> 9h às 19h</p>
+          </div>
+          <div class="hero-note"><span aria-hidden="true">✳</span><span>Horários atualizados na hora.<br>Sem espera na cadeira.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de uma cadeira de barbearia e ferramentas de corte" role="img">
+          <div class="art-sun"></div>
+          <div class="art-label">SEU TEMPO<br>VALE MUITO</div>
+          <div class="chair-back"></div>
+          <div class="chair-seat"></div>
+          <div class="chair-base"></div>
+          <div class="art-tool art-comb" aria-hidden="true"><span></span></div>
+          <div class="art-tool art-scissors" aria-hidden="true">✂</div>
+          <div class="art-caption"><span>01 / 03</span><span>CASA DO CORTE</span></div>
+        </div>
+      </section>
+
+      <section class="services-section page-wrap" id="servicos" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">O que a gente faz</p>
+            <h2 id="services-title">Escolha seu serviço</h2>
+          </div>
+          <p class="section-aside">Valores e duração aparecem<br>antes de você confirmar.</p>
+        </div>
+        <p class="status-line" id="service-status" aria-live="polite">Carregando serviços…</p>
+        <div class="service-grid" id="service-list"></div>
+      </section>
+
+      <section class="booking-section page-wrap" id="reservar" aria-labelledby="booking-title">
+        <div class="booking-intro">
+          <p class="eyebrow">Reserva em poucos passos</p>
+          <h2 id="booking-title">Vamos achar<br>um horário.</h2>
+          <p>Selecione o serviço e o dia. Os horários exibidos já consideram a duração do atendimento.</p>
+          <div class="booking-side-note"><span class="note-number">01</span><span>Você só confirma a reserva depois de entrar na sua conta.</span></div>
+        </div>
+        <div class="booking-card">
+          <form id="booking-form">
+            <div class="field-row">
+              <label class="field field-wide" for="service-select">
+                <span class="field-label">Serviço</span>
+                <select id="service-select" name="serviceId" required>
+                  <option value="">Escolha um serviço</option>
+                </select>
+              </label>
+              <label class="field" for="booking-date">
+                <span class="field-label">Data</span>
+                <input id="booking-date" name="date" type="date" required>
+              </label>
+            </div>
+            <fieldset class="slot-fieldset">
+              <legend>Horários disponíveis</legend>
+              <p class="field-help" id="slot-status" aria-live="polite">Escolha um serviço e uma data para ver os horários.</p>
+              <div class="slot-list" id="slot-list" role="group" aria-label="Horários disponíveis"></div>
+            </fieldset>
+            <label class="field notes-field" for="booking-notes">
+              <span class="field-label">Algum detalhe? <span class="optional">opcional</span></span>
+              <textarea id="booking-notes" name="notes" rows="2" maxlength="240" placeholder="Ex.: prefiro atendimento mais cedo"></textarea>
+            </label>
+            <div class="booking-bottom">
+              <p class="booking-total" id="booking-summary">Selecione um serviço para continuar.</p>
+              <button class="button button-dark" id="submit-booking" type="submit" disabled>Confirmar horário <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="account-section page-wrap" id="minha-agenda" aria-labelledby="account-title">
+        <div class="account-heading">
+          <div>
+            <p class="eyebrow">Seu espaço</p>
+            <h2 id="account-title">Minha agenda</h2>
+          </div>
+          <p id="account-greeting" class="account-greeting"></p>
+        </div>
+        <div class="auth-prompt" id="auth-prompt">
+          <div class="auth-icon" aria-hidden="true">↗</div>
+          <div><h3>Entre para ver seus horários</h3><p>Suas reservas ficam guardadas aqui. Você também pode cancelar por esta tela.</p></div>
+          <div class="auth-buttons" role="group" aria-label="Escolha como entrar">
+            <a class="button button-dark" href="/api/auth/discord">Entrar com Discord</a>
+          </div>
+        </div>
+        <div class="booking-list-wrap" id="booking-list-wrap" hidden>
+          <div class="booking-list-heading"><h3>Próximos atendimentos</h3><span id="upcoming-count">0</span></div>
+          <div class="booking-list" id="upcoming-bookings"></div>
+          <details class="past-bookings" id="past-bookings-details">
+            <summary>Atendimentos anteriores <span id="past-count">0</span></summary>
+            <div class="booking-list" id="past-bookings"></div>
+          </details>
+          <p class="status-line" id="booking-list-status" aria-live="polite"></p>
+          <button class="text-button" id="logout-button" type="button">Sair da conta</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-wrap">
+        <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">CC</span><span class="brand-name">casa do corte</span></a>
+        <p>Feito para você chegar, sentar e sair se sentindo bem.</p>
+        <span class="student-key">Chave: E26-2A-9642-5DD4-48AD-8258</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
