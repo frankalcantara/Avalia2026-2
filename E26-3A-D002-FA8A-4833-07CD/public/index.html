@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogo da Velha Assíncrono com Ranking — E26-3A-D002-FA8A-4833-07CD</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>Jogo da Velha Assíncrono com Ranking</strong>
+      <div class="discord-badge" id="discordProfile">
+        <img id="discordAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar Discord" width="28" height="28">
+        <a id="discordLoginLink" href="/api/auth/discord">
+          <span id="discordUserText">Entrar com Discord OAuth2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <span class="pill">Projeto #1 · Assíncrono + Minimax + D1</span>
+        <span id="d1StatusBadge" class="status-pill">Verificando D1...</span>
+      </div>
+      <h1>Nova Partida &amp; Retomada</h1>
+      <p class="desc">Desafie outro estudante de forma assíncrona ou enfrente o algoritmo <strong>Minimax</strong>. Todas as jogadas, vitórias e pontuações são validadas e gravadas nas Cloudflare Pages Functions + D1.</p>
+
+      <form id="createMatchForm" class="match-form">
+        <label>
+          Modo de jogo
+          <select id="matchMode">
+            <option value="minimax">Contra IA (Minimax)</option>
+            <option value="async_pvp">Assíncrono contra colega (Discord user_id)</option>
+          </select>
+        </label>
+
+        <label id="opponentField" class="hidden">
+          Discord user_id do oponente
+          <input id="opponentIdInput" type="text" placeholder="Ex: 123456789012345678">
+        </label>
+
+        <button type="submit" class="btn-primary">Criar Partida</button>
+      </form>
+      <p id="feedbackMessage" class="feedback" role="status"></p>
+    </section>
+
+    <div class="grid-two">
+      <section class="card">
+        <h2>Tabuleiro Ativo</h2>
+        <p id="activeMatchInfo" class="muted">Nenhuma partida selecionada. Crie ou selecione uma partida ao lado.</p>
+        <div id="boardGrid" class="board-grid" aria-label="Tabuleiro do Jogo da Velha"></div>
+      </section>
+
+      <section class="card">
+        <h2>Minhas Partidas (Persistidas)</h2>
+        <ul id="matchesList" class="list-stack">
+          <li class="muted">Carregando partidas...</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Ranking de Jogadores</h2>
+      <div class="table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jogador</th>
+              <th>Pontos</th>
+              <th>V</th>
+              <th>D</th>
+              <th>E</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody">
+            <tr><td colspan="6" class="muted">Carregando ranking...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="projectFooter">
+    Chave Única de Auditoria: <code>E26-3A-D002-FA8A-4833-07CD</code> · Turma 3A · Licenciado sob MIT
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
