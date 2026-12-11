@@ -1,0 +1,15 @@
+﻿{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projeto-e26-2a-5ac5-425f-d241-a521",
+  "compatibility_date": "2026-03-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jukebox-recuperacao",
+      "database_id": "02ed153d-f617-44b7-889d-40546b03fd5d"
+    }
+  ]
+}
+
+
