@@ -1,24 +1,23 @@
 name: Avaliador Automático de Projetos 2026
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  models: read
+  contents: read
+  pull-requests: read
 
 jobs:
-  identificar-aceitar-e-avaliar:
-    name: Identificar Aluno, Aceitar PR e Avaliar com IA
+  inspecionar-pr:
+    name: Inspecionar Entrega do PR (Somente Leitura)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do repositório oficial (main)
+      - name: Checkout dos scripts oficiais (main)
         uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
 
       - name: Checkout dos arquivos do Pull Request em área isolada
         uses: actions/checkout@v4
@@ -26,12 +25,16 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 1
           path: pr-code
-          allow-unsafe-pr-checkout: true
+          persist-credentials: false
 
-      - name: Carregar subpasta do estudante
+      - name: Copiar apenas a subpasta da chave (sem seguir symlinks)
         run: |
-          cp -r pr-code/T26-* ./ 2>/dev/null || true
-          cp -r pr-code/P26-* ./ 2>/dev/null || true
+          shopt -s nullglob
+          for dir in pr-code/[Tt]26-* pr-code/[Pp]26-* pr-code/[Ee]26-*; do
+            if [ -d "$dir" ] && [ ! -L "$dir" ]; then
+              cp -rP "$dir" ./
+            fi
+          done
           rm -rf pr-code
 
       - name: Configurar Node.js 22
@@ -39,15 +42,31 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Executar Pipeline (1. Identificar/Rejeitar -> 2. Avaliar e Atribuir Nota)
+      - name: Executar Pré-Inspeção Técnica (Somente Leitura)
+        id: inspect
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROJETOS_VALIDATION_TOKEN: ${{ secrets.PROJETOS_VALIDATION_TOKEN }}
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
           PROJETOS_API_BASE: ${{ vars.PROJETOS_API_BASE || 'https://frank-active-reader.frank-alcantara.workers.dev' }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_HTML_URL: ${{ github.event.pull_request.html_url }}
           PR_HEAD_REPO_URL: ${{ github.event.pull_request.head.repo.html_url }}
+          WRITE_GITHUB: "false"
+          OUTPUT_REPORT_PATH: pr-diagnostics/report.json
         run: node .github/scripts/avaliar-pr.mjs
+
+      - name: Publicar artifact de diagnóstico para comentário no PR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-diagnostics
+          path: pr-diagnostics/report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Propagar resultado da pré-inspeção
+        if: steps.inspect.outcome == 'failure'
+        run: |
+          echo "A pré-inspeção encontrou pendências bloqueantes (isolamento ou chave inválida). Verifique o resumo acima."
+          exit 1

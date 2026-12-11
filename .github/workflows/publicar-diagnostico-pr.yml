@@ -1,0 +1,49 @@
+name: Publicar Diagnóstico do Pull Request
+
+on:
+  workflow_run:
+    workflows: ["Avaliador Automático de Projetos 2026"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  publicar-diagnostico:
+    name: Publicar Comentário e Labels no PR (Sem Checkout do Fork)
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dos scripts oficiais (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Baixar artifact de diagnóstico do workflow_run
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: pr-diagnostics
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: pr-diagnostics
+
+      - name: Configurar Node.js 22
+        if: steps.download.outcome == 'success'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validar e Publicar Diagnóstico no PR
+        if: steps.download.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_PATH: pr-diagnostics/report.json
+          WORKFLOW_RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_RUN_PRS_JSON: ${{ toJson(github.event.workflow_run.pull_requests) }}
+        run: node .github/scripts/publicar-diagnostico-pr.mjs
