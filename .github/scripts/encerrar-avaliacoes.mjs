@@ -43,6 +43,7 @@ export const PRAZO_EXAME_MS = Date.parse(PRAZO_EXAME_ISO);
 export const MERGE_RELEASE_ISO = (process.env.MERGE_RELEASE_ISO || "2026-12-11T08:00:00-03:00").trim();
 export const MERGE_RELEASE_MS = Date.parse(MERGE_RELEASE_ISO);
 export const ALLOW_AUTO_MERGE = String(process.env.ALLOW_AUTO_MERGE || "false").trim().toLowerCase() === "true";
+export const SEND_STUDENT_EMAIL = String(process.env.SEND_STUDENT_EMAIL || "false").trim().toLowerCase() === "true";
 
 export function isDeadlineReached(deadlineMs, nowMs = Date.now()) {
   if (!Number.isFinite(deadlineMs)) return false;
@@ -355,7 +356,7 @@ async function consultarAiEvaluation({ student, project, isTest, checks, dossier
             {
               role: "system",
               content:
-                "Você é o avaliador assistente da disciplina do Prof. Frank de Alcantara. Retorne um JSON com { scores: { deploy (0-25), backend (0-25), frontend (0-15), agents (0-25), repo (0-10) }, summary (qualitativo, sem citar números de nota), strengths: [], improvements: [], demerits: [{ criterion, reason }] }.",
+                "Você é o avaliador assistente da disciplina do Prof. Frank de Alcantara. Avalie estritamente pela rubrica (deploy 0-25, backend 0-25, frontend 0-15, agents 0-25, repo 0-10). Retorne JSON { scores: { deploy, backend, frontend, agents, repo }, summary (sucinto e sem números de nota/pontos), strengths: [], improvements: [apenas erros concretos e sucintos, sem números de nota/pontos], demerits: [{ criterion: 'deploy|backend|frontend|agents|repo', reason: 'erro específico e sucinto que provocou a perda de pontos' }] }.",
             },
             {
               role: "user",
@@ -394,7 +395,7 @@ async function consultarAiEvaluation({ student, project, isTest, checks, dossier
             {
               role: "system",
               content:
-                "Você é o avaliador assistente da disciplina do Prof. Frank de Alcantara. Retorne um JSON com { scores: { deploy (0-25), backend (0-25), frontend (0-15), agents (0-25), repo (0-10) }, summary (qualitativo, sem citar números de nota), strengths: [], improvements: [], demerits: [{ criterion, reason }] }.",
+                "Você é o avaliador assistente da disciplina do Prof. Frank de Alcantara. Avalie estritamente pela rubrica (deploy 0-25, backend 0-25, frontend 0-15, agents 0-25, repo 0-10). Retorne JSON { scores: { deploy, backend, frontend, agents, repo }, summary (sucinto e sem números de nota/pontos), strengths: [], improvements: [apenas erros concretos e sucintos, sem números de nota/pontos], demerits: [{ criterion: 'deploy|backend|frontend|agents|repo', reason: 'erro específico e sucinto que provocou a perda de pontos' }] }.",
             },
             {
               role: "user",
@@ -497,7 +498,20 @@ async function main() {
       }
     }
 
-    const singleFolder = !invalidIsolation && topFolders.size === 1 ? Array.from(topFolders)[0] : "";
+    let singleFolder = !invalidIsolation && topFolders.size === 1 ? Array.from(topFolders)[0] : "";
+    let residualP26Folders = [];
+    if (!singleFolder && !invalidIsolation && topFolders.size > 1) {
+      const foldersArr = Array.from(topFolders);
+      const e26Folders = foldersArr.filter((f) => /^E26-/.test(f) && KEY_REGEX.test(f));
+      const p26Folders = foldersArr.filter((f) => /^P26-/.test(f) && KEY_REGEX.test(f));
+      if (e26Folders.length === 1 && e26Folders.length + p26Folders.length === foldersArr.length) {
+        singleFolder = e26Folders[0];
+        residualP26Folders = p26Folders;
+        console.log(
+          `[PR #${prNumber}] Pasta E26 identificada (${singleFolder}) com pasta P26 residual do fork antigo (${p26Folders.join(", ")}). Avaliando pasta E26.`
+        );
+      }
+    }
     const keyMatch = singleFolder ? singleFolder.match(KEY_REGEX) : null;
 
     if (!keyMatch) {
@@ -641,10 +655,12 @@ async function main() {
       await fecharPr(late.prNumber, MSG_ATRASADO, ["status:fora-do-prazo"]);
     }
 
-    // 3c. Se o aluno só tinha PR(s) fora do prazo, grava nota -1 no D1
+    // 3c. Se o aluno só tinha PR(s) fora do prazo, grava no D1 (Exame = 0,0 | Oficial = -1)
     if (!decision.winner && decision.lateRecordTarget) {
       const target = decision.lateRecordTarget;
-      console.log(`[PR #${target.prNumber}] Registrando nota -1 no D1 para ${target.chave} (fora do prazo).`);
+      const isExameLate = Boolean(target.isExame || String(target.chave || "").startsWith("E26-"));
+      const lateNota = isExameLate ? 0 : -1;
+      console.log(`[PR #${target.prNumber}] Registrando nota ${lateNota} no D1 para ${target.chave} (fora do prazo).`);
       const lateRes = await fetch(`${API_BASE}/api/projetos2026/avaliar`, {
         method: "POST",
         headers: workerHeaders,
@@ -667,13 +683,13 @@ async function main() {
           ra: lateData.student?.ra || "-",
           turma: target.turmaFromKey,
           chave: target.chave,
-          situacao: lateData.skipped ? "pulado (já registrado)" : "fora do prazo (-1)",
-          notaFinal: -1,
-          email: "não aplicável",
+          situacao: lateData.skipped ? "pulado (já registrado)" : (isExameLate ? "fora do prazo (0,0)" : "fora do prazo (-1)"),
+          notaFinal: lateData.weightedScore ?? lateNota,
+          email: "pendente (envio manual)",
           merge: "fechado",
         });
       } else {
-        console.warn(`[PR #${target.prNumber}] Falha ao gravar -1 no D1:`, lateData?.message || lateRes.status);
+        console.warn(`[PR #${target.prNumber}] Falha ao gravar nota de atraso no D1:`, lateData?.message || lateRes.status);
       }
       continue;
     }
@@ -836,7 +852,7 @@ async function main() {
         dossier,
         externalAiEvaluation,
         forceReevaluate: FORCE_REEVALUATE,
-        sendStudentEmail: true,
+        sendStudentEmail: SEND_STUDENT_EMAIL,
       }),
     });
 
@@ -851,9 +867,17 @@ async function main() {
       continue;
     }
 
+    const emailLogLabel = SEND_STUDENT_EMAIL
+      ? (evalData.feedbackEmailSent ? "enviado" : evalData.feedbackEmailError || "pendente")
+      : "pendente (envio manual)";
     console.log(
-      `[PR #${prNumber}] ✓ Avaliado! Rubrica: ${evalData.scoreTotal}/100 | Escala Turma ${student.turma}: ${evalData.weightedScore}/${evalData.turmaWeight} | E-mail aluno: ${evalData.feedbackEmailSent ? "enviado" : evalData.feedbackEmailError || "pendente"}`
+      `[PR #${prNumber}] ✓ Avaliado! Rubrica: ${evalData.scoreTotal}/100 | Escala Turma ${student.turma}: ${evalData.weightedScore}/${evalData.turmaWeight} | E-mail aluno: ${emailLogLabel}`
     );
+    if (Array.isArray(evalData.demerits) && evalData.demerits.length > 0) {
+      for (const dm of evalData.demerits) {
+        console.log(`   - ${dm.criterion} (-${dm.lostPoints} pts): ${dm.reason}`);
+      }
+    }
 
     // IMPORTANTE: NENHUM comentário público e NENHUMA label com nota no PR!
     const isExameEval = Boolean(evalData.isExame || chave.startsWith("E26-"));
@@ -888,8 +912,10 @@ async function main() {
       chave,
       situacao: "avaliado",
       notaFinal: evalData.weightedScore,
-      email: evalData.feedbackEmailSent ? "enviado" : evalData.feedbackEmailError || "falhou",
-      merge: mergeOutcome.merged ? `merged (${mergeOutcome.method})` : `falhou (${mergeOutcome.error})`,
+      email: emailLogLabel,
+      merge: mergeOutcome.merged
+        ? `merged (${mergeOutcome.method})`
+        : (!ALLOW_AUTO_MERGE ? "aguardando comando" : `falhou (${mergeOutcome.error})`),
     });
   }
 

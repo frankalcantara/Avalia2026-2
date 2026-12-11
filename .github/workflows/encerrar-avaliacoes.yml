@@ -67,4 +67,5 @@ jobs:
           PRAZO_EXAME_ISO: ${{ vars.PRAZO_EXAME_ISO || '2026-12-10T23:59:59-03:00' }}
           MERGE_RELEASE_ISO: '2026-12-11T08:00:00-03:00'
           ALLOW_AUTO_MERGE: 'false'
+          SEND_STUDENT_EMAIL: 'false'
         run: node .github/scripts/encerrar-avaliacoes.mjs
