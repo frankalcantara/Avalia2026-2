@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Competitivo Temporizado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Quiz Competitivo Temporizado</h1>
+      <div id="user-box" class="user-box"></div>
+    </header>
+
+    <section id="login-card" class="card hidden">
+      <h2>Entre com o Discord</h2>
+      <p>Faça login via Discord OAuth2 para iniciar sua disputa temporizada.</p>
+      <a class="btn primary" href="/api/auth/discord">Entrar com Discord</a>
+    </section>
+
+    <section id="game-card" class="card hidden">
+      <div class="controls-row">
+        <label for="category-select">Categoria:</label>
+        <select id="category-select"></select>
+        <button id="start-btn" class="btn primary" type="button">Nova pergunta</button>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-meta">
+          <span id="timer-label">Tempo restante: --s</span>
+          <span id="score-label">Pontos: 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-box" class="question-box hidden">
+        <p id="question-prompt" class="prompt"></p>
+        <div id="options-list" class="options-grid"></div>
+      </div>
+
+      <p id="feedback-box" class="feedback"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Chave do Exame: E26-2A-F579-1D77-D061-8716</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

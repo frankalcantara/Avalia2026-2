@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projeto-e26-2a-f579-1d77-d061-8716",
+  "compatibility_date": "2026-08-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quiz-e26-db",
+      "database_id": "6d22c2dd-943c-4723-ad0f-5103a789ac1b"
+    }
+  ]
+}
