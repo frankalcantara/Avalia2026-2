@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projeto-e26-3a-3784-ccfa-cd46-aa06",
+  "compatibility_date": "2026-03-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db-e26-3a-3784-ccfa-cd46-aa06",
+      "database_id": "a61ae5f7-3616-4182-a590-b369c7c48818",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

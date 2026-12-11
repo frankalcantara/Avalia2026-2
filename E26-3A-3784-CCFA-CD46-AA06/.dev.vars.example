@@ -1,0 +1,5 @@
+# Copie para .dev.vars (NÃO versione .dev.vars) para rodar localmente com `npm run dev`
+DISCORD_CLIENT_ID=coloque_o_client_id_aqui
+DISCORD_CLIENT_SECRET=coloque_o_client_secret_aqui
+# Em desenvolvimento local, registre no Discord o redirect:
+#   http://localhost:8788/api/auth/discord/callback
