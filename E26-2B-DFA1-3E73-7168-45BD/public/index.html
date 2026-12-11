@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto #36 — E26-2B-DFA1-3E73-7168-45BD</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/reservas.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>Projeto #36: Sistema de Reserva de Salas de Estudo e Laboratórios</strong>
+      <div class="discord-badge" id="discordProfile">
+        <img id="avatar" alt="" width="24" height="24" hidden>
+        <a id="discordLoginLink" href="/api/auth/discord"><span id="discordUserText">Entrar com Discord OAuth2</span></a>
+        <button id="sairBtn" type="button" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Reserva de Salas</h1>
+      <p class="desc">Escolha o dia e clique em um horário livre para reservar uma hora (máximo de 2 horas por dia por estudante). Clique na sua própria reserva para cancelá-la.</p>
+
+      <div class="controles">
+        <button id="diaAnterior" type="button" aria-label="Dia anterior">‹</button>
+        <label class="dia">Dia <input type="date" id="dia"></label>
+        <button id="diaProximo" type="button" aria-label="Próximo dia">›</button>
+        <span id="contador" class="contador" hidden></span>
+      </div>
+
+      <ul class="legenda">
+        <li class="l-livre">Livre</li>
+        <li class="l-minha">Sua reserva</li>
+        <li class="l-terceiro">Reservado por outro</li>
+        <li class="l-passado">Indisponível</li>
+      </ul>
+
+      <div id="mensagem" role="status" aria-live="polite"></div>
+      <div class="tabela-wrap" id="tabelaWrap" aria-busy="false">
+        <table class="grade">
+          <caption class="so-leitor">Grade horária de reservas por sala</caption>
+          <thead id="gradeHead"></thead>
+          <tbody id="gradeBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="projectFooter">
+    Chave Única de Auditoria: <code>E26-2B-DFA1-3E73-7168-45BD</code> · Turma 2B · Licenciado sob MIT
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

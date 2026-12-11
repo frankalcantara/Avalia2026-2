@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projeto-e26-2b-dfa1-3e73-7168-45bd",
+  "compatibility_date": "2026-03-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reservas-salas-db",
+      "database_id": "d4bbcac6-9611-4f76-ba2f-e7141b6636b8"
+    }
+  ]
+}

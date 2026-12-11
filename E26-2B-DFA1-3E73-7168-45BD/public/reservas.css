@@ -1,0 +1,40 @@
+.topbar-inner { flex-wrap: wrap; gap: .5rem; }
+.discord-badge { display: inline-flex; align-items: center; gap: .5rem; }
+#avatar { border-radius: 50%; }
+#sairBtn { cursor: pointer; }
+
+.controles { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.controles button { min-width: 2.4rem; min-height: 2.4rem; font-size: 1.2rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
+.controles button:disabled { opacity: .4; cursor: not-allowed; }
+.dia { display: inline-flex; gap: .5rem; align-items: center; font-weight: 700; }
+.contador { margin-left: auto; font-weight: 700; padding: .25rem .7rem; border-radius: 999px; background: #dbeafe; color: #1e3a8a; }
+.contador.cheio { background: #fee2e2; color: #991b1b; }
+
+.legenda { list-style: none; display: flex; gap: 1rem; flex-wrap: wrap; padding: 0; margin: .5rem 0; font-size: .85rem; }
+.legenda li::before { content: ""; display: inline-block; width: .9rem; height: .9rem; border-radius: 3px; margin-right: .35rem; vertical-align: -2px; background: var(--c); }
+.l-livre { --c: #bbf7d0; } .l-minha { --c: #93c5fd; } .l-terceiro { --c: #fca5a5; } .l-passado { --c: #e5e7eb; }
+
+.tabela-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tabela-wrap[aria-busy="true"] { opacity: .55; pointer-events: none; }
+.grade { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 560px; }
+.grade th { font-size: .85rem; padding: .4rem; text-align: center; white-space: nowrap; }
+.grade tbody th { position: sticky; left: 0; background: #fff; z-index: 1; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.slot { width: 100%; min-height: 2.4rem; border: 0; border-radius: 6px; font: inherit; font-size: .8rem; cursor: pointer; }
+.slot.livre { background: #bbf7d0; }
+.slot.livre:hover { background: #86efac; }
+.slot.minha { background: #93c5fd; font-weight: 700; }
+.slot.terceiro { background: #fca5a5; }
+.slot.passado { background: #e5e7eb; color: #6b7280; }
+.slot:disabled { cursor: not-allowed; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+#mensagem { min-height: 1.4rem; font-weight: 700; margin: .5rem 0; }
+#mensagem.ok { color: #166534; } #mensagem.erro { color: #b91c1c; }
+
+@media (max-width: 600px) {
+  .contador { margin-left: 0; width: 100%; text-align: center; }
+  .slot { font-size: .72rem; min-height: 2.6rem; }
+  .grade th { font-size: .75rem; }
+}
