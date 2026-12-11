@@ -1,0 +1,20 @@
+{
+  "name": "bookmark-manager",
+  "version": "1.0.0",
+  "description": "Marcador: gerenciador de favoritos de estudo com Discord OAuth2, Cloudflare Pages Functions e D1.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/validate.test.mjs tests/interface.test.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "db:local": "wrangler d1 execute bookmark-manager-db --local --file=migrations/0001_init.sql",
+    "db:remote": "wrangler d1 execute bookmark-manager-db --remote --file=migrations/0001_init.sql",
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy public --project-name=marcador-cracco --branch=main"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "wrangler": "^4.0.0"
+  }
+}
