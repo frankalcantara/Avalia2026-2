@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palavra do Dia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Palavra do Dia</h1><div id="who"></div></header>
+<main>
+  <section id="login" hidden>
+    <p>Entre com o Discord para abrir o tabuleiro de hoje. Você tem seis tentativas.</p>
+    <a class="btn" href="/api/auth/discord">Entrar com Discord</a>
+  </section>
+  <section id="game" hidden>
+    <div id="board" aria-label="Tabuleiro"></div>
+    <div id="keyboard" aria-label="Teclado"></div>
+  </section>
+  <div id="toast" role="status"></div>
+  <dialog id="stats"></dialog>
+</main>
+<footer>Chave do projeto: E26-2C-DAA8-8F52-D9C3-C33F · Licença MIT</footer>
+<script src="app.js"></script>
+</body>
+</html>
