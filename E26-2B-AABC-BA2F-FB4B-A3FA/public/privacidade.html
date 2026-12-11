@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171218">
+  <title>Política de Privacidade — Memora</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-theme="dark" data-palette="bordo">
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Voltar à plataforma Memora">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Memora</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <article class="legal-document">
+      <p class="eyebrow">Política de Privacidade e proteção de dados</p>
+      <h1>Política de Privacidade</h1>
+      <p class="legal-date">Última atualização: <strong>5 de dezembro de 2026</strong></p>
+
+      <nav class="legal-nav" aria-label="Navegação desta página">
+        <a href="#controladora">Responsável</a>
+        <a href="#dados">Dados coletados</a>
+        <a href="#finalidades">Finalidades</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#compartilhamento">Compartilhamento</a>
+        <a href="#direitos">Direitos LGPD</a>
+      </nav>
+
+      <section id="controladora">
+        <h2>1. Controladora e contato</h2>
+        <p>Esta Política explica como os dados são tratados pela plataforma Memora.</p>
+        <div class="placeholder-fields" role="note" aria-label="Dados pendentes da responsável">
+          <p><strong>Nome completo da responsável:</strong> [PREENCHER]</p>
+          <p><strong>E-mail para solicitações de privacidade:</strong> [PREENCHER]</p>
+          <p><strong>Endereço ou CNPJ, se aplicável:</strong> [PREENCHER OU INFORMAR EXPRESSAMENTE QUE NÃO SE APLICA]</p>
+          <p><strong>Encarregado de Dados — DPO, se aplicável:</strong> [PREENCHER OU INFORMAR QUE NÃO FOI DESIGNADO]</p>
+        </div>
+      </section>
+
+      <section id="dados">
+        <h2>2. Dados efetivamente utilizados</h2>
+        <h3>2.1 Dados recebidos por meio do Discord</h3>
+        <p>Quando você autoriza o login, a aplicação solicita o escopo OAuth2 <code>identify</code>. Com essa autorização, a plataforma recebe:</p>
+        <ul>
+          <li>identificador público do Discord (<code>user_id</code>);</li>
+          <li>nome de usuário ou nome global;</li>
+          <li>URL ou hash do avatar, convertida em URL pública do Discord.</li>
+        </ul>
+        <p>Não há indicação nesta implementação de coleta do endereço de e-mail, telefone, senha Discord ou mensagem privada.</p>
+
+        <h3>2.2 Dados da plataforma</h3>
+        <p>O banco Cloudflare D1 pode armazenar:</p>
+        <ul>
+          <li>categorias: identificador, nome, cor, ícone e data de criação;</li>
+          <li>conjuntos: identificador, nome, usuário proprietário, categoria associada e data de criação;</li>
+          <li>cartões: frente, verso, categoria, fator de facilidade, intervalo, quantidade de revisões, datas da última e da próxima revisão e data de criação;</li>
+          <li>histórico de revisão: cartão, usuário, avaliação realizada, intervalo calculado, fator utilizado, data e próxima revisão;</li>
+          <li>preferências de tema e paleta no registro de preferências do usuário, caso o recurso seja ativado e aplicado no backend;</li>
+          <li>dados técnicos mínimos da sessão necessários à autenticação.</li>
+        </ul>
+        <p>Os cartões pertencem a um conjunto e a categoria é vinculada ao conjunto. Os dados são associados ao <code>user_id</code> do Discord para restringir o acesso aos próprios registros.</p>
+
+        <h3>2.3 Dados armazenados pelo navegador</h3>
+        <p>Atualmente, a interface pode utilizar o armazenamento local do navegador para preservar categorias, cartões demonstrativos e preferências visualmente. Esses dados locais podem continuar no dispositivo até serem apagados pelo usuário ou pelo navegador. Quando uma sincronização server-side estiver disponível, os dados aplicáveis poderão também ser enviados ao backend.</p>
+      </section>
+
+      <section id="finalidades">
+        <h2>3. Finalidades e bases previstas pela LGPD</h2>
+        <p>Os dados são utilizados para autenticar o usuário, identificar o proprietário dos registros, permitir criação e organização de cartões, calcular fila e histórico de revisão e manter a segurança da sessão.</p>
+        <p>As bases legais podem incluir:</p>
+        <ul>
+          <li>execução de procedimento preparado para o relacionamento ou prestação do serviço solicitado;</li>
+          <li>legítimo interesse em prevenir abusos e garantir segurança, limitado ao necessário;</li>
+          <li>cumprimento de obrigação legal, quando aplicável;</li>
+          <li>consentimento específico da autorização Discord, quando exigido para o acesso solicitado.</li>
+        </ul>
+        <p>O armazenamento dos cartões depende dos dados fornecidos pelo titular e pode envolver informações sensíveis caso o próprio usuário inclua esse tipo de conteúdo. O usuário deve evitar enviar dados pessoais desnecessários de terceiros.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>4. Cookies e sessão</h2>
+        <p>A autenticação usa cookies associados ao domínio da aplicação:</p>
+        <ul>
+          <li><code>discord_oauth_state</code>: temporário, com duração aproximada de dez minutos, utilizado para validar o retorno do OAuth2;</li>
+          <li><code>discord_session</code>: sessão assinada, com duração aproximada de vinte e quatro horas, configurada como <code>HttpOnly</code>, <code>Secure</code> e <code>SameSite=Lax</code>.</li>
+        </ul>
+        <p>O cookie de sessão não foi configurado para conter o nome ou o identificador do Discord em texto livre sem proteção: o backend cria uma assinatura HMAC para verificá-lo. O cookie pode ser removido pelo logout ou ao expirar.</p>
+      </section>
+
+      <section id="compartilhamento">
+        <h2>5. Compartilhamento e infraestrutura</h2>
+        <p>Os dados do Discord são utilizados para realizar o fluxo OAuth2 com a API do Discord. O Discord pode tratar os dados conforme os próprios termos e política de privacidade.</p>
+        <p>Os dados persistentes são destinados ao banco Cloudflare D1 e a aplicação é hospedada na Cloudflare Pages. A implementação não contém integração anunciada com outras empresas ou ferramentas analíticas.</p>
+        <p>Os dados não são vendidos. Podem ser compartilhados quando exigido por lei, por ordem válida de autoridade competente ou como necessário para operar os provedores de infraestrutura definidos pela responsável.</p>
+        <p>Logs técnicos gerados pela infraestrutura podem conter informações técnicas de requisição. Configurações ou retenções adicionais deverão ser informadas após serem efetivamente adotadas.</p>
+      </section>
+
+      <section>
+        <h2>6. Retenção e exclusão</h2>
+        <p>Os dados da conta, conjuntos, cartões, categorias e revisões permanecem no D1 enquanto a conta ou os respectivos registros forem mantidos. Não foi estabelecida uma política automática pública de exclusão por tempo específico.</p>
+        <p>É possível excluir cartões e categorias pelas operações implementadas no backend. Alterações ou exclusões de conta completa devem ser formalizadas por meio do canal de contato indicado nesta página até que exista uma operação automática de exclusão da conta.</p>
+        <p>O usuário pode revogar a autorização Discord diretamente no painel do Discord. Isso impede novos acessos, mas não exclui automaticamente os dados já armazenados pela plataforma.</p>
+        <p>Cópias técnicas temporárias ou registros exigidos por obrigação legal podem permanecer pelo período necessário e de forma limitada.</p>
+      </section>
+
+      <section>
+        <h2>7. Segurança</h2>
+        <p>São utilizadas validação de propriedade por usuário, queries parametrizadas no D1, cookie seguro, proteção CSRF nas mutações e validação do parâmetro <code>state</code> no OAuth2. Nenhum mecanismo elimina integralmente riscos da internet ou de dispositivos comprometidos.</p>
+      </section>
+
+      <section id="direitos">
+        <h2>8. Direitos do titular conforme a LGPD</h2>
+        <p>Nos limites aplicáveis, o titular pode solicitar:</p>
+        <ul>
+          <li>confirmação da existência e acesso aos dados;</li>
+          <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+          <li>informação sobre compartilhamentos aplicáveis;</li>
+          <li>informação sobre a possibilidade de não fornecer consentimento e suas consequências;</li>
+          <li>revogação do consentimento, sem afetar tratamentos anteriores realizados com base válida;</li>
+          <li>revisão de decisões exclusivamente automatizadas que afetem seus interesses, quando houver.</li>
+        </ul>
+        <p>Também é possível apresentar reclamação à Autoridade Nacional de Proteção de Dados após o contato com a responsável, quando cabível.</p>
+      </section>
+
+      <section>
+        <h2>9. Como solicitar acesso ou exclusão</h2>
+        <p>Envie a solicitação ao canal indicado abaixo e informe os dados mínimos necessários para identificá-la. A identificação do solicitante poderá ser requerida para evitar divulgação ou exclusão por pessoa não autorizada.</p>
+        <div class="placeholder-fields" role="note" aria-label="Campos pendentes">
+          <p><strong>E-mail da responsável ou canal LGPD:</strong> [PREENCHER]</p>
+          <p><strong>Prazo interno de atendimento:</strong> [PREENCHER CONFORME PROCESSO DA RESPONSÁVEL]</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>10. Atualizações desta Política</h2>
+        <p>Esta Política poderá ser atualizada em razão de mudanças nos dados coletados, nos operadores, na infraestrutura ou na legislação. Mudanças relevantes deverão ser apresentadas nesta página com data atualizada.</p>
+      </section>
+
+      <p class="legal-back"><a href="/">← Voltar à plataforma</a></p>
+    </article>
+  </main>
+
+  <footer id="projectFooter">
+    Chave Única de Auditoria: <code>E26-2B-AABC-BA2F-FB4B-A3FA</code> · Projeto #16 ·
+    <a href="/termos.html">Termos de Serviço</a> ·
+    <a href="/privacidade.html">Política de Privacidade</a>
+  </footer>
+</body>
+</html>
