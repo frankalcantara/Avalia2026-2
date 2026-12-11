@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05121d">
+  <meta name="description" content="Batalha Naval Tático — duelo 1 contra 1 em malha 10x10, com Discord OAuth2, Cloudflare Pages Functions e D1.">
+  <title>Batalha Naval Tático · Projeto #3</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" id="skipLink">Pular para o conteúdo</a>
+
+  <div id="globalBanner" class="global-banner" role="status" hidden></div>
+
+  <header class="topbar" id="appHeader" hidden>
+    <div class="topbar-inner">
+      <a class="brand" href="#/" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-text">Batalha Naval <em>Tático</em></span>
+      </a>
+
+      <div class="profile" id="profileBox">
+        <span class="avatar-slot">
+          <img id="profileAvatar" class="avatar" alt="" width="38" height="38">
+          <span id="profileAvatarFallback" class="avatar avatar-fallback" aria-hidden="true" hidden></span>
+        </span>
+        <span class="profile-meta">
+          <span class="profile-name" id="profileName"></span>
+          <span class="profile-sub">
+            <span id="profileStats"></span>
+            <span class="profile-sep" aria-hidden="true">·</span>
+            <span class="profile-id">ID <span id="profileUserId"></span></span>
+          </span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" data-action="logout">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="app-main" tabindex="-1">
+    <p class="boot-message" id="bootMessage">Carregando o jogo…</p>
+  </main>
+
+  <p id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+  <div id="toastHost" class="toast-host" aria-label="Notificações"></div>
+
+  <footer class="site-footer" id="projectFooter">
+    <p class="footer-line">Batalha Naval Tático · Projeto #3 · Exame 2026</p>
+    <p class="footer-line">
+      Chave Única: <code>E26-2A-CC4A-8F84-61DB-8F8B</code>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      Licenciado sob <strong>MIT</strong>
+    </p>
+  </footer>
+
+  <dialog id="confirmDialog" class="modal" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <form method="dialog" class="modal-form">
+      <h2 id="confirmTitle" class="modal-title">Confirmar</h2>
+      <p id="confirmMessage" class="modal-text"></p>
+      <div class="modal-actions">
+        <button type="submit" value="cancel" class="btn btn-ghost">Voltar</button>
+        <button type="submit" value="ok" class="btn btn-danger" id="confirmOk">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="noscript-warning">Este jogo precisa de JavaScript ativado para funcionar.</p>
+  </noscript>
+
+  <!-- ==================== TEMPLATES ==================== -->
+
+  <template id="tpl-login">
+    <section class="screen login-screen">
+      <div class="card login-card">
+        <p class="eyebrow">Projeto #3 · Exame 2026</p>
+        <h1 class="screen-title" tabindex="-1">Batalha Naval Tático</h1>
+        <p class="lead">
+          Duelos 1 contra 1 em malha 10x10. Posicione sua frota em sigilo, alterne turnos e
+          afunde os cinco navios do oponente antes que ele afunde os seus.
+        </p>
+        <ul class="feature-list">
+          <li><span class="feature-dot" aria-hidden="true"></span>Identidade verificada pelo Discord OAuth2</li>
+          <li><span class="feature-dot" aria-hidden="true"></span>A frota do oponente nunca sai do servidor</li>
+          <li><span class="feature-dot" aria-hidden="true"></span>Cada jogada é validada no backend</li>
+        </ul>
+        <a class="btn btn-primary btn-lg btn-block" href="/api/auth/discord" id="loginCta">Entrar com Discord</a>
+        <p class="inline-alert inline-alert-error" id="loginError" role="alert" hidden></p>
+        <p class="hint">
+          O botão abre a página de autorização do Discord e volta para cá com sua sessão.
+        </p>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-lobby">
+    <section class="screen lobby-screen">
+      <header class="screen-head">
+        <h1 class="screen-title" tabindex="-1">Lobby</h1>
+        <p class="subtitle">Crie uma partida, entre com um código ou aceite um desafio aberto.</p>
+      </header>
+
+      <div class="lobby-top">
+        <section class="card action-card">
+          <h2 class="card-title">Nova partida</h2>
+          <p class="card-text">
+            Crie uma sala privada e compartilhe o código de 6 caracteres com quem vai jogar
+            com você.
+          </p>
+          <button type="button" class="btn btn-primary btn-block" data-action="create-game" id="createGameBtn">
+            Criar partida
+          </button>
+
+          <div class="divider"><span>ou entre com um código</span></div>
+
+          <form class="join-form" data-action="join-form" novalidate>
+            <label class="field" for="joinCodeInput">
+              <span class="field-label">Código da partida</span>
+              <input
+                class="input"
+                id="joinCodeInput"
+                name="code"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                maxlength="6"
+                placeholder="ABC234"
+                aria-describedby="codeHint">
+            </label>
+            <button type="submit" class="btn btn-secondary btn-block">Entrar por código</button>
+            <p class="hint" id="codeHint">6 caracteres. Maiúsculas ou minúsculas, tanto faz.</p>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Partidas abertas</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="refresh-lobby">Atualizar</button>
+          </div>
+          <ul class="list open-list" data-el="openList" aria-live="polite"></ul>
+          <p class="empty" data-el="openEmpty" hidden></p>
+        </section>
+      </div>
+
+      <div class="lobby-bottom">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Minhas partidas</h2>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="refresh-lobby">Atualizar</button>
+          </div>
+          <ul class="list games-list" data-el="myGames"></ul>
+          <p class="empty" data-el="myEmpty" hidden></p>
+        </section>
+
+        <section class="card score-card" data-el="scoreCard" tabindex="-1">
+          <h2 class="card-title">Classificação</h2>
+          <div class="table-wrap">
+            <table class="score-table">
+              <caption class="sr-only">Classificação dos 10 melhores jogadores</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col"><span class="sr-only">Avatar</span></th>
+                  <th scope="col">Jogador</th>
+                  <th scope="col" class="num">V</th>
+                  <th scope="col" class="num">D</th>
+                  <th scope="col" class="num">J</th>
+                </tr>
+              </thead>
+              <tbody data-el="scoreBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" data-el="scoreEmpty" hidden>Ainda não há partidas finalizadas.</p>
+        </section>
+      </div>
+    </section>
+  </template>
+  <template id="tpl-waiting">
+    <section class="screen game-screen">
+      <header class="screen-head">
+        <p class="eyebrow">Partida <span data-el="gameId"></span></p>
+        <h1 class="screen-title" tabindex="-1">Sala de espera</h1>
+      </header>
+
+      <div class="card waiting-card">
+        <p class="waiting-label">Código da partida</p>
+        <p class="code-display" data-el="code">------</p>
+        <div class="waiting-actions">
+          <button type="button" class="btn btn-primary" data-action="copy-code">Copiar código</button>
+          <button type="button" class="btn btn-ghost" data-action="refresh-game">Verificar agora</button>
+        </div>
+        <p class="waiting-status" aria-live="polite">
+          <span class="pulse-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          Aguardando o segundo jogador…
+        </p>
+        <p class="hint">
+          Envie o código para o seu oponente. A partida começa assim que ele entrar.
+        </p>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-danger-ghost" data-action="resign">Cancelar partida</button>
+        <a class="btn btn-ghost" href="#/">Voltar ao lobby</a>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-placing">
+    <section class="screen game-screen">
+      <header class="screen-head">
+        <p class="eyebrow">
+          Partida <span data-el="gameId"></span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-el="codeShort"></span>
+        </p>
+        <h1 class="screen-title" tabindex="-1">Posicionamento da frota</h1>
+        <p class="subtitle" data-el="placingSubtitle">
+          Escolha um navio, gire com o botão ou a tecla R e clique na malha para posicionar.
+        </p>
+      </header>
+
+      <p class="banner banner-info" data-el="placingNotice" hidden></p>
+
+      <div class="placing-layout">
+        <section class="card board-card">
+          <div class="card-head">
+            <h2 class="card-title">Sua malha</h2>
+            <span class="chip" data-el="placedCount">0/5 posicionados</span>
+          </div>
+          <div class="board-slot" data-el="placementBoardSlot"></div>
+          <ul class="legend">
+            <li><span class="legend-swatch is-ship" aria-hidden="true"></span>Navio posicionado</li>
+            <li><span class="legend-swatch is-preview-ok" aria-hidden="true"></span>Posição válida</li>
+            <li><span class="legend-swatch is-preview-bad" aria-hidden="true"></span>Posição inválida</li>
+          </ul>
+        </section>
+
+        <section class="card fleet-card" data-el="fleetPanel">
+          <div class="card-head">
+            <h2 class="card-title">Frota</h2>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="rotate">
+              Girar (R) · <span data-el="orientationLabel">Horizontal</span>
+            </button>
+          </div>
+          <ul class="ship-list" data-el="shipList"></ul>
+          <div class="placing-controls">
+            <button type="button" class="btn btn-ghost btn-sm" data-action="place-random">Posicionar ao acaso</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="clear-fleet">Limpar tudo</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" data-action="confirm-fleet" data-el="confirmFleet" disabled>
+            Confirmar frota
+          </button>
+          <p class="hint">
+            Você pode enviar a frota apenas uma vez por fase. Depois do envio, ainda é possível
+            reposicionar enquanto a partida estiver em posicionamento.
+          </p>
+        </section>
+
+        <section class="card ready-card" data-el="readyPanel" hidden>
+          <h2 class="card-title">Frota confirmada</h2>
+          <p class="card-text" data-el="readyText">Aguardando o oponente posicionar a frota…</p>
+          <button type="button" class="btn btn-secondary btn-block" data-action="reposition">
+            Reposicionar frota
+          </button>
+          <p class="hint">
+            Reenviar a frota é permitido enquanto a partida não entra em combate.
+          </p>
+        </section>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-danger-ghost" data-action="resign">Desistir</button>
+        <a class="btn btn-ghost" href="#/">Voltar ao lobby</a>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-battle">
+    <section class="screen game-screen battle-screen">
+      <header class="screen-head">
+        <p class="eyebrow">
+          Partida <span data-el="gameId"></span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-el="codeShort"></span>
+        </p>
+        <h1 class="screen-title" tabindex="-1">Fase de combate</h1>
+      </header>
+
+      <div class="turn-strip" data-el="turnStrip" aria-live="polite">
+        <span class="turn-dot" aria-hidden="true"></span>
+        <span class="turn-text" data-el="turnText">Carregando…</span>
+        <span class="turn-meta" data-el="turnMeta"></span>
+      </div>
+
+      <div class="battle-tabs" role="group" aria-label="Alternar tabuleiro">
+        <button type="button" class="tab is-active" data-action="tab" data-tab="mine" aria-pressed="true">
+          Minha frota
+        </button>
+        <button type="button" class="tab" data-action="tab" data-tab="attack" aria-pressed="false">
+          Ataque
+        </button>
+      </div>
+
+      <div class="battle-grid">
+        <section class="card panel is-active" data-panel="mine">
+          <div class="card-head">
+            <h2 class="card-title">Sua frota</h2>
+            <span class="chip" data-el="myShipsLeft">Navios restantes: 5/5</span>
+          </div>
+          <div class="board-slot" data-el="myBoardSlot"></div>
+          <ul class="legend">
+            <li><span class="legend-swatch is-ship" aria-hidden="true"></span>Navio</li>
+            <li><span class="legend-swatch is-hit" aria-hidden="true"></span>Acerto</li>
+            <li><span class="legend-swatch is-sunk" aria-hidden="true"></span>Afundado</li>
+            <li><span class="legend-swatch is-miss" aria-hidden="true"></span>Água</li>
+          </ul>
+        </section>
+
+        <section class="card panel" data-panel="attack">
+          <div class="card-head">
+            <h2 class="card-title">Radar de ataque</h2>
+            <span class="chip" data-el="enemyShipsLeft">Navios restantes: —</span>
+          </div>
+          <div class="board-slot" data-el="radarSlot"></div>
+          <p class="hint" data-el="radarHint">Clique em uma coordenada para disparar.</p>
+          <ul class="legend">
+            <li><span class="legend-swatch is-unknown" aria-hidden="true"></span>Não atacada</li>
+            <li><span class="legend-swatch is-miss" aria-hidden="true"></span>Água</li>
+            <li><span class="legend-swatch is-hit" aria-hidden="true"></span>Acerto</li>
+            <li><span class="legend-swatch is-sunk" aria-hidden="true"></span>Afundado</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="card history-card">
+        <div class="card-head">
+          <h2 class="card-title">Histórico de disparos</h2>
+          <span class="chip" data-el="shotCount">0 disparos</span>
+        </div>
+        <ol class="history" data-el="history"></ol>
+        <p class="empty" data-el="historyEmpty">Nenhum disparo ainda.</p>
+      </section>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-danger-ghost" data-action="resign">Desistir</button>
+        <button type="button" class="btn btn-ghost" data-action="refresh-game">Atualizar</button>
+        <a class="btn btn-ghost" href="#/">Voltar ao lobby</a>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-result">
+    <section class="screen result-screen">
+      <div class="card result-card" data-el="resultCard">
+        <p class="eyebrow">
+          Partida <span data-el="gameId"></span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span class="mono" data-el="codeShort"></span>
+        </p>
+        <h1 class="screen-title" data-el="resultTitle" tabindex="-1">Resultado</h1>
+        <p class="result-reason" data-el="resultReason"></p>
+
+        <dl class="result-stats">
+          <div class="result-stat">
+            <dt>Sua frota restante</dt>
+            <dd data-el="myRemaining">—</dd>
+          </div>
+          <div class="result-stat">
+            <dt>Frota do oponente</dt>
+            <dd data-el="enemyRemaining">—</dd>
+          </div>
+          <div class="result-stat">
+            <dt>Seus disparos</dt>
+            <dd data-el="myShots">—</dd>
+          </div>
+          <div class="result-stat">
+            <dt>Disparos recebidos</dt>
+            <dd data-el="incomingShots">—</dd>
+          </div>
+        </dl>
+
+        <div class="result-actions">
+          <a class="btn btn-primary" href="#/">Voltar ao lobby</a>
+          <button type="button" class="btn btn-secondary" data-action="view-scoreboard">
+            Ver classificação
+          </button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-error">
+    <section class="screen">
+      <div class="card">
+        <p class="eyebrow">Algo deu errado</p>
+        <h1 class="screen-title" tabindex="-1">Não foi possível carregar</h1>
+        <p class="card-text" data-el="errorText"></p>
+        <div class="game-actions">
+          <button type="button" class="btn btn-primary" data-action="retry">Tentar novamente</button>
+          <a class="btn btn-ghost" href="#/">Voltar ao lobby</a>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Copie este arquivo para `.dev.vars` (que está no .gitignore) e preencha
+# com os valores reais da sua aplicação Discord.
+#
+#   Copy-Item .dev.vars.example .dev.vars
+#
+# NUNCA versione `.dev.vars` nem cole o Client Secret em README, PR ou chat.
+
+# Painel do Discord Developer Portal -> sua aplicação -> OAuth2
+DISCORD_CLIENT_ID=
+DISCORD_CLIENT_SECRET=
+
+# Observação: NÃO existe SESSION_SECRET. A sessão é opaca (token aleatório de
+# 32 bytes, só o sha256 é gravado no D1), não assinada por HMAC.
