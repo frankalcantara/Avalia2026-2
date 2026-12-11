@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Transforme sua trajetória acadêmica em um currículo e portfólio. Edite, escolha um tema e compartilhe.">
+<title>Trajetória — seu próximo capítulo</title>
+<link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="app-header no-print"><a class="brand" href="/" aria-label="Trajetória início"><span class="brand-mark">t.</span>trajetória<span class="brand-tag">PORTFÓLIO ACADÊMICO</span></a><div id="account"><a class="button discord" href="/api/auth/discord">Entrar com Discord</a></div></header>
+<main>
+<section class="intro no-print"><div><p class="eyebrow">DO APRENDIZADO À PRIMEIRA OPORTUNIDADE</p><h1>Sua história, bem apresentada.</h1><p class="intro-copy">Reúna o que você aprendeu, construiu e quer conquistar.<br>Seu currículo ganha forma enquanto você escreve.</p></div><div class="intro-note"><span class="note-icon">✦</span><strong>Uma trajetória. Três possibilidades.</strong><span>Personalize, compartilhe e leve em PDF.</span></div></section>
+<div id="message" role="status" aria-live="polite" class="message no-print" hidden></div>
+<div class="workspace">
+<section id="editor" class="editor no-print" aria-label="Editor de currículo">
+<div class="panel-heading"><div><span class="eyebrow">SEU CONTEÚDO</span><h2>Vamos começar por você</h2></div><span class="badge" id="modeBadge">DEMONSTRAÇÃO</span></div>
+<div id="demoNotice" class="demo-notice">Você está explorando um exemplo fictício. Entre com o Discord para salvar sua própria trajetória.</div>
+<form id="resumeForm" novalidate aria-busy="true"><fieldset id="resumeFields" disabled>
+<details open><summary><span class="section-icon">◎</span> Dados profissionais <span class="chevron">⌄</span></summary><div class="fields">
+<label class="full">Nome completo<input name="fullName" maxlength="120" required autocomplete="name" placeholder="Como você quer se apresentar?"></label>
+<label class="full">Título profissional<input name="headline" maxlength="160" placeholder="Ex.: Estudante de Engenharia de Software"></label>
+<label>E-mail<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label><label>Telefone<input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(11) 99999-9999"></label>
+<label class="full">Cidade e estado<input name="location" maxlength="120" autocomplete="address-level2" placeholder="São Paulo, SP"></label>
+<label>GitHub<input name="github" type="url" maxlength="500" placeholder="https://github.com/usuario"></label><label>Site ou LinkedIn<input name="website" type="url" maxlength="500" placeholder="https://..."></label>
+<label class="full">Sobre você<textarea name="summary" maxlength="4000" rows="4" placeholder="Conte sobre seus interesses, objetivos e o que você traz para uma equipe."></textarea><span class="field-help">Um bom resumo conecta seu momento atual à sua próxima oportunidade.</span></label>
+</div></details>
+<details open><summary><span class="section-icon">▱</span> Formação <span class="chevron">⌄</span></summary><div class="repeat-section"><div id="educationList"></div><button class="add-button" type="button" data-add="education">+ Adicionar formação</button></div></details>
+<details><summary><span class="section-icon">▣</span> Experiência profissional <span class="chevron">⌄</span></summary><div class="repeat-section"><div id="experienceList"></div><button class="add-button" type="button" data-add="experience">+ Adicionar experiência</button></div></details>
+<details open><summary><span class="section-icon">◇</span> Projetos desenvolvidos <span class="chevron">⌄</span></summary><div class="repeat-section"><div id="projectsList"></div><button class="add-button" type="button" data-add="projects">+ Adicionar projeto</button></div></details>
+<details><summary><span class="section-icon">✦</span> Habilidades técnicas <span class="chevron">⌄</span></summary><div class="fields"><label class="full">Suas habilidades<textarea id="skillsInput" rows="3" maxlength="4050" placeholder="JavaScript, HTML, CSS, Git"></textarea><span class="field-help">Separe por vírgula. Até 50 habilidades, com no máximo 80 caracteres cada.</span></label></div></details>
+<div class="save-area"><label class="publish-label"><input id="publishedInput" type="checkbox"> Tornar meu currículo público</label><p class="field-help">Ao publicar, os dados preenchidos, incluindo seus contatos, poderão ser acessados por qualquer pessoa com o link.</p><div class="save-row"><span id="saveState">Exemplo · não salvo</span><button class="button primary" id="saveButton" type="submit">Salvar currículo</button></div></div>
+</fieldset></form>
+</section>
+<section class="preview-panel" aria-label="Pré-visualização do currículo"><div class="preview-toolbar no-print"><div><span class="eyebrow">PRÉ-VISUALIZAÇÃO</span><span class="live-label">Atualizada enquanto você edita</span></div><button class="text-button" id="printButton" type="button">Exportar PDF</button></div><div class="theme-bar no-print"><span>Seu estilo</span><div class="theme-options" role="group" aria-label="Tema do currículo"><button type="button" data-theme="classic" aria-pressed="false">Clássico</button><button type="button" data-theme="modern" aria-pressed="true">Moderno</button><button type="button" data-theme="minimal" aria-pressed="false">Minimalista</button></div></div><div class="paper-wrap"><article id="resumePreview" class="resume theme-modern" aria-label="Currículo"></article></div><div class="preview-bottom no-print"><span>Feito para abrir portas.</span><button type="button" id="shareButton" class="text-button">Copiar link público</button></div></section>
+</div>
+</main>
+<footer class="no-print"><span><strong>trajetória</strong> · Seu próximo capítulo começa aqui.</span><span>Projeto acadêmico · <code>E26-2A-C14A-9724-DF4F-F43A</code></span></footer>
+</body>
+</html>

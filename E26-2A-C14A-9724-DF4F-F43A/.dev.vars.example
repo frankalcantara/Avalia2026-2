@@ -1,0 +1,7 @@
+# Copie para .dev.vars apenas no desenvolvimento local.
+# Preencha com dados da aplicação no Discord Developer Portal.
+DISCORD_CLIENT_ID=""
+DISCORD_CLIENT_SECRET=""
+SESSION_SECRET=""
+# SESSION_SECRET deve ser aleatório com pelo menos 32 caracteres.
+# Nunca versione .dev.vars nem os valores reais de produção.

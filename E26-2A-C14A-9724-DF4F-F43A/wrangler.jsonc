@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "e26-2a-c14a-9724-df4f-f43a",
+  "compatibility_date": "2026-03-01",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "db-e26-2a-c14a-9724-df4f-f43a",
+      "database_id": "14b6a1c9-ba40-4e5a-b45f-6093b4fb46ca"
+    }
+  ]
+}
