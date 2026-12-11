@@ -1,0 +1,19 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "projeto-e26-2a-cddc-b9c6-6aaa-a454",
+	"compatibility_date": "2026-03-01",
+	"pages_build_output_dir": "./public",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name":  "editor-listas-2027",
+			"database_id": "5ea380fb-147b-41df-aaa8-99e0fb917dfa"
+		},
+		{
+			"binding": "editor_listas_2027",
+			"database_name": "editor-listas-2027",
+			"database_id": "5ea380fb-147b-41df-aaa8-99e0fb917dfa",
+			"remote": true
+		}
+	]
+}
