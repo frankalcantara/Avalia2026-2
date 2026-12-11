@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadernos: notas acadêmicas em Markdown</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Cadernos</h1>
+  <div id="user" hidden><img id="avatar" alt="" width="32" height="32"><span id="uname"></span><button id="logout" class="ghost">Sair</button></div>
+</header>
+
+<main id="login" hidden>
+  <h2>Anote em Markdown. Encontre depois por tag.</h2>
+  <p>Entre com o Discord para guardar suas notas na nuvem, etiquetá-las e pesquisar em todas elas.</p>
+  <a class="btn" href="/api/auth/discord">Entrar com o Discord</a>
+</main>
+
+<main id="app" hidden>
+  <aside>
+    <input id="q" type="search" placeholder="Pesquisar título ou texto" aria-label="Pesquisar notas">
+    <div id="tags" class="chips" aria-label="Filtrar por tag"></div>
+    <button id="new" class="btn">Nova nota</button>
+    <ul id="list"></ul>
+  </aside>
+  <section id="editor">
+    <div class="bar">
+      <input id="title" placeholder="Título da nota" maxlength="120" aria-label="Título">
+      <button id="save" class="btn">Salvar nota</button>
+      <button id="del" class="ghost danger" hidden>Excluir nota</button>
+    </div>
+    <div class="tagbar">
+      <span id="chips" class="chips"></span>
+      <input id="taginput" placeholder="Nova tag e Enter" maxlength="25" aria-label="Adicionar tag">
+    </div>
+    <div class="panes">
+      <textarea id="src" spellcheck="false" placeholder="# Título&#10;Escreva em Markdown: **negrito**, listas, `código`…" aria-label="Markdown"></textarea>
+      <article id="out" class="preview" aria-label="Pré-visualização"></article>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+
+<footer>Chave de auditoria: <code>E26-2C-0C26-6D29-2D21-4D68</code>. Licença MIT.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

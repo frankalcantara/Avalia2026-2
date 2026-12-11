@@ -1,0 +1,14 @@
+{
+  "name": "cadernos-e26",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/app.test.js",
+    "dev": "wrangler pages dev",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "notas-academicas",
+  "compatibility_date": "2026-01-01",
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "notas-db",
+      "database_id": "7c8fe8ef-04be-401b-8937-027a0e200a3d"
+    }
+  ]
+}
