@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazar Quark — loja virtual de créditos</title>
+<meta name="description" content="Loja virtual fictícia: compre periféricos e itens digitais com créditos virtuais.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Bazar Quark</h1>
+  <div id="session"></div>
+</header>
+
+<main>
+  <section class="filters" aria-label="Filtros">
+    <input id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+    <select id="cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+    <label>Preço até <output id="maxOut"></output>
+      <input id="max" type="range" min="0" max="1000" step="10" value="1000">
+    </label>
+    <select id="sort" aria-label="Ordenar">
+      <option value="id">Padrão</option>
+      <option value="asc">Menor preço</option>
+      <option value="desc">Maior preço</option>
+    </select>
+  </section>
+  <p id="msg" role="status" class="msg"></p>
+  <section id="grid" class="grid" aria-live="polite"></section>
+</main>
+
+<button id="cartBtn" class="cart-fab">Carrinho (<span id="cartCount">0</span>)</button>
+
+<aside id="cart" class="drawer" hidden aria-label="Carrinho">
+  <div class="drawer-head"><h2>Seu carrinho</h2><button id="closeCart" aria-label="Fechar">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="drawer-foot">
+    <p>Total: <strong id="cartTotal">0</strong> créditos</p>
+    <button id="checkout" class="primary">Finalizar compra</button>
+  </div>
+</aside>
+
+<dialog id="orders"><div class="drawer-head"><h2>Histórico de pedidos</h2><button id="closeOrders" aria-label="Fechar">✕</button></div><div id="ordersBody"></div></dialog>
+<dialog id="receipt"><div class="drawer-head"><h2>Recibo</h2><button id="closeReceipt" aria-label="Fechar">✕</button></div><div id="receiptBody"></div></dialog>
+
+<footer>Chave de auditoria: <code>E26-2C-E967-3B4A-F5CE-503F</code> · Projeto acadêmico com créditos fictícios · MIT</footer>
+<script src="app.js"></script>
+</body>
+</html>
