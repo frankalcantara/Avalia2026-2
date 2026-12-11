@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS habits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_habits_user ON habits(user_id);
+
+CREATE TABLE IF NOT EXISTS completions (
+  habit_id INTEGER NOT NULL,
+  date TEXT NOT NULL,
+  PRIMARY KEY (habit_id, date)
+);
